@@ -1,0 +1,4303 @@
+[{
+  "_id": {
+    "$oid": "6528ea14718d469d2c248066"
+  },
+  "name": "Địa Bàn",
+  "parent": "ROOT",
+  "icon": "home_work",
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-10-13T06:56:20.572Z"
+  },
+  "updated_at": {
+    "$date": "2023-10-13T19:44:03.361Z"
+  },
+  "advancedSchemaInfo": []
+},
+{
+  "_id": {
+    "$oid": "65299c63dede9da4798977bf"
+  },
+  "name": "Điện Tử",
+  "parent": "ROOT",
+  "icon": "phonelink",
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-10-13T19:37:07.355Z"
+  },
+  "updated_at": {
+    "$date": "2023-10-13T19:55:02.740Z"
+  },
+  "advancedSchemaInfo": []
+},
+{
+  "_id": {
+    "$oid": "6529a03ab5ee652bbd2374d1"
+  },
+  "name": "Điện thoại",
+  "parent": "65299c63dede9da4798977bf",
+  "icon": "ad_units",
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-10-13T19:53:30.189Z"
+  },
+  "updated_at": {
+    "$date": "2023-10-13T19:56:33.676Z"
+  },
+  "advancedSchemaInfo": []
+},
+{
+  "_id": {
+    "$oid": "6529a10451c71368f1c29437"
+  },
+  "name": "Laptop",
+  "parent": "65299c63dede9da4798977bf",
+  "icon": "laptop",
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-10-13T19:56:52.820Z"
+  },
+  "updated_at": {
+    "$date": "2023-10-13T19:56:52.820Z"
+  },
+  "advancedSchemaInfo": []
+},
+{
+  "_id": {
+    "$oid": "6529a1b451c71368f1c2943e"
+  },
+  "name": "Linh Kiện",
+  "parent": "65299c63dede9da4798977bf",
+  "icon": "memory",
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-10-13T19:59:48.226Z"
+  },
+  "updated_at": {
+    "$date": "2023-10-13T19:59:48.226Z"
+  },
+  "advancedSchemaInfo": []
+},
+{
+  "_id": {
+    "$oid": "65377e0d78e87e93c6d11cc8"
+  },
+  "name": "Xe Cộ",
+  "parent": "ROOT",
+  "icon": "commute",
+  "advancedSchemaInfo": [
+    {
+      "title": "Thông tin chi tiết",
+      "fields": [
+        {
+          "fieldName": "status_product",
+          "labelName": "Tình Trạng",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Mới",
+              "Đã Sử Dụng"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {},
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f11180c41fcdf5395195"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f11180c41fcdf5395196"
+            }
+          },
+          "_id": {
+            "$oid": "6547f11180c41fcdf5395194"
+          }
+        },
+        {
+          "fieldName": "brand",
+          "labelName": "Hãng Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {
+              "": {}
+            },
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f11180c41fcdf5395199"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f11180c41fcdf539519a"
+            }
+          },
+          "_id": {
+            "$oid": "6547f11180c41fcdf5395198"
+          }
+        },
+        {
+          "fieldName": "type",
+          "labelName": "Loại Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {
+              "": {}
+            },
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f11180c41fcdf539519d"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f11180c41fcdf539519e"
+            }
+          },
+          "_id": {
+            "$oid": "6547f11180c41fcdf539519c"
+          }
+        }
+      ],
+      "_id": {
+        "$oid": "6547f11180c41fcdf5395192"
+      }
+    }
+  ],
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-10-24T08:19:25.675Z"
+  },
+  "updated_at": {
+    "$date": "2023-11-05T19:46:25.855Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "653969bdac4ab91c4eb34f10"
+  },
+  "name": "Thú Cưng",
+  "parent": "ROOT",
+  "icon": "cruelty_free",
+  "advancedSchemaInfo": [
+    {
+      "title": "Thông tin chi tiết",
+      "fields": [
+        {
+          "_id": "",
+          "fieldName": "age_of_pet",
+          "labelName": "Độ tuổi",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Lớn (Từ 3 tháng tuổi)",
+              "Nhỏ (Dưới 3 tháng tuổi)"
+            ],
+            "multiSelect": false,
+            "placeholder": "",
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        }
+      ]
+    }
+  ],
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-10-25T19:17:17.844Z"
+  },
+  "updated_at": {
+    "$date": "2023-11-04T09:22:08.050Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "65396e35ac4ab91c4eb34f89"
+  },
+  "name": "Iphone",
+  "parent": "6529a03ab5ee652bbd2374d1",
+  "icon": "tablet_mac",
+  "advancedSchemaInfo": [],
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-10-25T19:36:21.013Z"
+  },
+  "updated_at": {
+    "$date": "2023-10-25T19:53:14.625Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6539a3c1ac4ab91c4eb350f8"
+  },
+  "name": "Xe Máy",
+  "parent": "65377e0d78e87e93c6d11cc8",
+  "icon": "moped",
+  "advancedSchemaInfo": [
+    {
+      "title": "Thông tin chi tiết",
+      "fields": [
+        {
+          "fieldName": "status_product",
+          "labelName": "Tình Trạng",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Mới",
+              "Đã Sử Dụng"
+            ],
+            "textType": "STRING",
+            "referenceName": "",
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "depends": {},
+            "_id": {
+              "$oid": "654676792acb9edbeecf6537"
+            },
+            "reference": {},
+            "requiredOptions": {}
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "654676792acb9edbeecf6538"
+            }
+          },
+          "_id": {
+            "$oid": "6546746233bb50ddbe8a320f"
+          }
+        },
+        {
+          "fieldName": "brand",
+          "labelName": "Hãng Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Aprilia",
+              "Bazan",
+              "Benelli",
+              "BMW",
+              "Brixton",
+              "CR&S",
+              "Daelim",
+              "Detech",
+              "Ducati",
+              "Euro Reibel",
+              "GPX",
+              "Halim",
+              "Harley Davidson",
+              "Honda",
+              "Husqvarna",
+              "Hyosung",
+              "Kawasaki",
+              "Keeway",
+              "Kengo",
+              "KTM",
+              "Kymco",
+              "Lambretta",
+              "Malaguti",
+              "Moto Guzzi",
+              "MV Agusta",
+              "Nioshima",
+              "Norton",
+              "Peugeot",
+              "Piaggio",
+              "RebelUSA",
+              "Regal Raptor",
+              "Royal Enfield",
+              "Sachs",
+              "Sanda",
+              "Suzuki",
+              "SYM",
+              "Taya",
+              "Triumph",
+              "Vento",
+              "Victory",
+              "Visitor",
+              "Yamaha",
+              "Hãng khác"
+            ],
+            "textType": "STRING",
+            "referenceName": "",
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "depends": {},
+            "_id": {
+              "$oid": "654676792acb9edbeecf653b"
+            },
+            "reference": {},
+            "requiredOptions": {}
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "654676792acb9edbeecf653c"
+            }
+          },
+          "_id": {
+            "$oid": "6546746233bb50ddbe8a3213"
+          }
+        },
+        {
+          "fieldName": "model",
+          "labelName": "Dòng Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [],
+            "textType": "STRING",
+            "referenceName": "brand",
+            "isReference": true,
+            "reference": {
+              "brand": {
+                "Aprilia": [
+                  "2015 RSV4 R APRC ABS",
+                  "2015 Tuono V4 R APRC ABS",
+                  "Caponord 1200 ABS Rally",
+                  "Caponord 1200 ABS Travel Pack",
+                  "Dorsoduro 750 ABS",
+                  "RSV4 RF",
+                  "RSV4 RF LE",
+                  "RSV4 RR",
+                  "Shiver 750",
+                  "SR MOTARD 50",
+                  "Tuono V4 1100 Factory ABS",
+                  "Tuono V4 1100 RR ABS",
+                  "SR GT 200",
+                  "Dòng khác"
+                ],
+                "Bazan": [
+                  "Dream",
+                  "Dòng khác"
+                ],
+                "Benelli": [
+                  "302R",
+                  "BN 302",
+                  "BN 600i",
+                  "Caffe Nero",
+                  "Pepe",
+                  "T15",
+                  "TNT",
+                  "TRK",
+                  "RFS",
+                  "VLM",
+                  "Dòng khác"
+                ],
+                "BMW": [
+                  "C400X",
+                  "C400GT",
+                  "C600",
+                  "C650",
+                  "F800",
+                  "F800GS",
+                  "R nine T",
+                  "R1200",
+                  "S1000R",
+                  "S1000RR",
+                  "Dòng khác"
+                ],
+                "Brixton": [
+                  "BX 125",
+                  "BX 150"
+                ],
+                "CR&S": [
+                  "CUU",
+                  "VUN",
+                  "Dòng khác"
+                ],
+                "Daelim": [
+                  "A-4",
+                  "B-bone",
+                  "Besbi125",
+                  "BS",
+                  "Cub",
+                  "DayStar125Fi",
+                  "E-FIVE",
+                  "NS125",
+                  "RoadWin125",
+                  "S4",
+                  "VS125",
+                  "Dòng khác"
+                ],
+                "Detech": [
+                  "Espero",
+                  "Dòng khác"
+                ],
+                "Ducati": [
+                  "Monster",
+                  "Scrambler",
+                  "Hypermotard",
+                  "Streetfighter",
+                  "899 panigale",
+                  "Diavel",
+                  "1199 panigale",
+                  "Multistrada",
+                  "Panigale V4",
+                  "Dòng khác"
+                ],
+                "Euro Reibel": [
+                  "Dòng khác"
+                ],
+                "GPX": [
+                  "Demon 150GR",
+                  "Demon 150GN",
+                  "Legend Gentleman 200",
+                  "Legend 150S",
+                  "Legend 200",
+                  "Demon X 125cc",
+                  "Rock"
+                ],
+                "Halim": [
+                  "Dòng khác"
+                ],
+                "Harley Davidson": [
+                  "48",
+                  "CVO",
+                  "Dyna",
+                  "Fat Bob",
+                  "Fat Boy",
+                  "Low Rider",
+                  "Roadster",
+                  "Softail",
+                  "Softail Standard",
+                  "Sportster",
+                  "Street",
+                  "Superlow",
+                  "Touring",
+                  "V-Rod",
+                  "V-Rod Muscle",
+                  "Dòng khác"
+                ],
+                "Honda": [
+                  "Vision",
+                  "Air Blade",
+                  "SH",
+                  "Wave",
+                  "Winner",
+                  "Winner X",
+                  "SH Mode",
+                  "Lead",
+                  "Dream",
+                  "67",
+                  "@",
+                  "ADV 150",
+                  "Avitor",
+                  "Beat",
+                  "Blade",
+                  "CB",
+                  "CBR",
+                  "CD",
+                  "CG125Fi",
+                  "Chaly",
+                  "Citi",
+                  "Click",
+                  "Cub",
+                  "Dylan",
+                  "Forza 300",
+                  "Future",
+                  "Giorno",
+                  "KPR",
+                  "Monkey",
+                  "MSX 125",
+                  "Nova",
+                  "PCX",
+                  "PS",
+                  "Rebel",
+                  "Shadow",
+                  "Scoopy",
+                  "SCR",
+                  "Sonic",
+                  "Spacy",
+                  "Vario",
+                  "Win",
+                  "Dòng khác"
+                ],
+                "Husqvarna": [
+                  "Dòng khác",
+                  "701 Enduro",
+                  "701 Supermoto",
+                  "Norden 901",
+                  "Svartpilen 200",
+                  "Svartpilen 401",
+                  "Vitpilen 401"
+                ],
+                "Hyosung": [
+                  "125/250",
+                  "Aquila",
+                  "GT",
+                  "GV",
+                  "ST",
+                  "Dòng khác"
+                ],
+                "Kawasaki": [
+                  "Z1000",
+                  "Z300",
+                  "Ninja",
+                  "Max",
+                  "Z800",
+                  "Vulcan",
+                  "Z900",
+                  "Estrella",
+                  "Boss",
+                  "Kawasaki",
+                  "Kips",
+                  "KSR",
+                  "Leo",
+                  "Versys",
+                  "W175",
+                  "W400",
+                  "W650",
+                  "W800",
+                  "Z125",
+                  "Z250",
+                  "Z400",
+                  "Z650",
+                  "ZX10R",
+                  "ZX6J",
+                  "ZX6R",
+                  "Dòng khác"
+                ],
+                "Keeway": [
+                  "Blackster",
+                  "Dòng khác"
+                ],
+                "Kengo": [
+                  "Classic 400",
+                  "Custom 2017",
+                  "E-Bikes",
+                  "Off road",
+                  "R250",
+                  "R350",
+                  "Scooter",
+                  "X350",
+                  "Dòng khác"
+                ],
+                "KTM": [
+                  "390",
+                  "1190 RC8R",
+                  "1290 Super Adventure",
+                  "1290 Super Duke R",
+                  "Duke 200",
+                  "Duke 250",
+                  "Duke 390",
+                  "Duke 690",
+                  "RC 200",
+                  "RC 250",
+                  "RC 390",
+                  "Dòng khác"
+                ],
+                "Kymco": [
+                  "Candy Hi",
+                  "Candy S",
+                  "Jockey Fi",
+                  "K-Pipe",
+                  "Like Fi",
+                  "Like MMC",
+                  "Many",
+                  "Many Fi",
+                  "Many Macaron Fi",
+                  "Many S",
+                  "People 16 Fi",
+                  "People S Fi",
+                  "Solona",
+                  "Dòng khác"
+                ],
+                "Lambretta": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "E",
+                  "F",
+                  "Dòng khác"
+                ],
+                "Malaguti": [
+                  "F12",
+                  "Grizzly",
+                  "Madison",
+                  "Dòng khác"
+                ],
+                "Moto Guzzi": [
+                  "V7",
+                  "V9",
+                  "Dòng khác"
+                ],
+                "MV Agusta": [
+                  "Brutale 3 Cylind",
+                  "Brutale 4 Cylind",
+                  "Dragster",
+                  "F3",
+                  "F4",
+                  "Rivale",
+                  "Stradale",
+                  "Turismo Veloce",
+                  "Dòng khác"
+                ],
+                "Nioshima": [
+                  "Nio Fi 50cc",
+                  "Dòng khác"
+                ],
+                "Norton": [
+                  "Commandor",
+                  "Dominator",
+                  "Dòng khác"
+                ],
+                "Peugeot": [
+                  "102",
+                  "103",
+                  "104",
+                  "Citystar",
+                  "Django",
+                  "Satelis",
+                  "Dòng khác"
+                ],
+                "Piaggio": [
+                  "Vespa",
+                  "Liberty",
+                  "Zip",
+                  "LX",
+                  "GTS",
+                  "Fly",
+                  "Sprint",
+                  "Primavera",
+                  "Beverly",
+                  "ET8",
+                  "GT",
+                  "Medley",
+                  "PX",
+                  "Vespa S125",
+                  "Dòng khác"
+                ],
+                "RebelUSA": [
+                  "CBR",
+                  "CDR",
+                  "Deluxe",
+                  "Notus",
+                  "Rebell",
+                  "Dòng khác"
+                ],
+                "Regal Raptor": [
+                  "Bobber",
+                  "Cruiser",
+                  "Daytona",
+                  "Euro Reibel",
+                  "Dòng khác"
+                ],
+                "Royal Enfield": [
+                  "Classic 500",
+                  "Bullet 500",
+                  "Continetal GT",
+                  "Himalayan",
+                  "Interceptor 650",
+                  "Dòng khác"
+                ],
+                "Sachs": [
+                  "150KN",
+                  "Amici",
+                  "B-805",
+                  "Balboa",
+                  "Bee 50 and Bee 125",
+                  "Big Roadster V 3",
+                  "Dirty Devil 110",
+                  "Dirty Devil 50",
+                  "Goebel",
+                  "Hercules 125 cc",
+                  "MadAss",
+                  "Optima",
+                  "Prima",
+                  "Prima G3",
+                  "Roadster 125 V2",
+                  "Roadster 2000",
+                  "Roadster 650",
+                  "Roadster 800",
+                  "Roadster V 1",
+                  "Speedjet R 50 (Air cooled)",
+                  "Speedjet RS 50 (Liquid cooled intr",
+                  "SR 125",
+                  "SX-1",
+                  "SX-1 (Urbano Limited Edition)",
+                  "VS 125",
+                  "Westlake",
+                  "X Road",
+                  "XTC 125",
+                  "XTC-N",
+                  "XTC-R",
+                  "ZX 125",
+                  "Dòng khác"
+                ],
+                "Sanda": [
+                  "Dòng khác"
+                ],
+                "Suzuki": [
+                  "Sport / Xipo",
+                  "Raider",
+                  "GSX",
+                  "GD",
+                  "Axelo",
+                  "Satria",
+                  "GN",
+                  "GZ",
+                  "Bella",
+                  "Best",
+                  "Crystal",
+                  "EN",
+                  "Epicuro",
+                  "FX125",
+                  "Hayate",
+                  "Impulse",
+                  "Intruder",
+                  "Revo",
+                  "Royal",
+                  "Sapphire",
+                  "Smash",
+                  "Stinger",
+                  "V-Strom",
+                  "Viva",
+                  "Xbike",
+                  "Dòng khác"
+                ],
+                "SYM": [
+                  "Husky",
+                  "Attila",
+                  "Shark",
+                  "Wolf",
+                  "Elegant",
+                  "Angela",
+                  "Galaxy",
+                  "Bonus",
+                  "Venus",
+                  "Amigo",
+                  "Cello",
+                  "Elite",
+                  "Elizabeth",
+                  "Enjoy",
+                  "EZ",
+                  "Fiddle",
+                  "Joyride",
+                  "Magic",
+                  "Sanda Boss",
+                  "Star",
+                  "Symphony",
+                  "Dòng khác"
+                ],
+                "Taya": [
+                  "Cub",
+                  "Chaly",
+                  "City",
+                  "Mini",
+                  "Scoopy",
+                  "Scooter",
+                  "Giorno",
+                  "Hunter City",
+                  "Dòng khác"
+                ],
+                "Triumph": [
+                  "Street Scramber",
+                  "Street Triple",
+                  "Street Twin",
+                  "Triumph America",
+                  "Triumph Bonneville T100",
+                  "Triumph Speedmaster",
+                  "Triumph Tiger Explorer XC",
+                  "Dòng khác"
+                ],
+                "Vento": [
+                  "Gladiator XLS",
+                  "Rebellian",
+                  "V Thunder XL",
+                  "Dòng khác"
+                ],
+                "Victory": [
+                  "Cross Country Tours",
+                  "Gunner",
+                  "Hammer",
+                  "High-Ball",
+                  "Magnum",
+                  "Vegas",
+                  "Vision",
+                  "Dòng khác"
+                ],
+                "Visitor": [
+                  "125 Classic",
+                  "Bios",
+                  "helios",
+                  "Phoenix",
+                  "Dòng khác"
+                ],
+                "Yamaha": [
+                  "Exciter",
+                  "Sirius",
+                  "Nvx",
+                  "Janus",
+                  "Nouvo",
+                  "Grande",
+                  "Nozza",
+                  "Acruzo",
+                  "Aerox",
+                  "Cuxi",
+                  "FZ",
+                  "Jupiter",
+                  "Freego",
+                  "Latte",
+                  "Luvias",
+                  "Mio",
+                  "MT",
+                  "NM-X",
+                  "R",
+                  "Taurus",
+                  "TFX",
+                  "Tracer",
+                  "XMAX",
+                  "Yass",
+                  "YAZ",
+                  "YB125",
+                  "Dòng khác"
+                ],
+                "Hãng khác": [
+                  "Dòng khác"
+                ]
+              }
+            },
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "depends": {},
+            "_id": {
+              "$oid": "654676792acb9edbeecf653f"
+            },
+            "requiredOptions": {}
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "654676792acb9edbeecf6540"
+            }
+          },
+          "_id": {
+            "$oid": "6546746233bb50ddbe8a3217"
+          }
+        },
+        {
+          "fieldName": "regdate",
+          "labelName": "Năm Đăng Ký",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "2023",
+              "2022",
+              "2021",
+              "2020",
+              "2019",
+              "2018",
+              "2017",
+              "2016",
+              "2015",
+              "2014",
+              "2013",
+              "2012",
+              "2011",
+              "2010",
+              "2009",
+              "2008",
+              "2007",
+              "2006",
+              "2005",
+              "2004",
+              "2003",
+              "2002",
+              "2001",
+              "2000",
+              "1999",
+              "1998",
+              "1997",
+              "1996",
+              "1995",
+              "1994",
+              "1993",
+              "1992",
+              "1991",
+              "1990",
+              "1989",
+              "1988",
+              "1987",
+              "1986",
+              "1985",
+              "1984",
+              "1983",
+              "1982",
+              "1981",
+              "trước năm 1980"
+            ],
+            "textType": "STRING",
+            "referenceName": "",
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "depends": {},
+            "_id": {
+              "$oid": "654676792acb9edbeecf6543"
+            },
+            "reference": {},
+            "requiredOptions": {}
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "654676792acb9edbeecf6544"
+            }
+          },
+          "_id": {
+            "$oid": "6546746233bb50ddbe8a321b"
+          }
+        },
+        {
+          "fieldName": "type",
+          "labelName": "Loại Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Tay ga",
+              "Xe số",
+              "Tay côn/Moto"
+            ],
+            "textType": "STRING",
+            "referenceName": "",
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "depends": {},
+            "_id": {
+              "$oid": "654676792acb9edbeecf6547"
+            },
+            "reference": {},
+            "requiredOptions": {}
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "654676792acb9edbeecf6548"
+            }
+          },
+          "_id": {
+            "$oid": "6546746233bb50ddbe8a321f"
+          }
+        },
+        {
+          "fieldName": "capacity",
+          "labelName": "Dung Tích",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Dưới 50 cc",
+              "50 - 100 cc",
+              "100 - 175 cc",
+              "Trên 175 cc",
+              "Không biết rõ"
+            ],
+            "textType": "STRING",
+            "referenceName": "",
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {},
+            "_id": {
+              "$oid": "654676792acb9edbeecf654b"
+            },
+            "reference": {}
+          },
+          "style": {
+            "col": 6,
+            "_id": {
+              "$oid": "654676792acb9edbeecf654c"
+            }
+          },
+          "_id": {
+            "$oid": "6546746233bb50ddbe8a3223"
+          }
+        },
+        {
+          "fieldName": "plate",
+          "labelName": "Biển Số Xe",
+          "fieldType": "TEXT",
+          "option": {
+            "Enum": [],
+            "textType": "STRING",
+            "referenceName": "",
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "depends": {
+              "status_product": [
+                "Đã Sử Dụng"
+              ]
+            },
+            "_id": {
+              "$oid": "654676792acb9edbeecf654f"
+            },
+            "reference": {},
+            "requiredOptions": {}
+          },
+          "style": {
+            "col": 6,
+            "_id": {
+              "$oid": "654676792acb9edbeecf6550"
+            }
+          },
+          "_id": {
+            "$oid": "6546746233bb50ddbe8a3227"
+          }
+        },
+        {
+          "fieldName": "origin",
+          "labelName": "Xuất Xứ",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Việt Nam",
+              "Ấn Độ",
+              "Hàn Quốc",
+              "Thái Lan",
+              "Nhật Bản",
+              "Trung Quốc",
+              "Mỹ",
+              "Đức",
+              "Đài Loan",
+              "Nước khác"
+            ],
+            "textType": "STRING",
+            "referenceName": "",
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {},
+            "_id": {
+              "$oid": "654676792acb9edbeecf6553"
+            },
+            "reference": {}
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "654676792acb9edbeecf6554"
+            }
+          },
+          "_id": {
+            "$oid": "6546746233bb50ddbe8a322b"
+          }
+        },
+        {
+          "fieldName": "mileage",
+          "labelName": "Số Km Đã Đi",
+          "fieldType": "TEXT",
+          "option": {
+            "Enum": [],
+            "textType": "NUMBER",
+            "referenceName": "",
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Đã Sử Dụng"
+              ]
+            },
+            "depends": {
+              "status_product": [
+                "Đã Sử Dụng"
+              ]
+            },
+            "_id": {
+              "$oid": "654676792acb9edbeecf6557"
+            },
+            "reference": {}
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "654676792acb9edbeecf6558"
+            }
+          },
+          "_id": {
+            "$oid": "6546746233bb50ddbe8a322f"
+          }
+        }
+      ],
+      "_id": {
+        "$oid": "654676792acb9edbeecf6534"
+      }
+    }
+  ],
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-10-25T23:24:49.331Z"
+  },
+  "updated_at": {
+    "$date": "2023-11-04T16:51:05.921Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "653eadb66a68410ebe7f3c98"
+  },
+  "name": "Xe Đạp",
+  "parent": "65377e0d78e87e93c6d11cc8",
+  "icon": "directions_bike",
+  "advancedSchemaInfo": [
+    {
+      "title": "Thông tin chi tiết",
+      "fields": [
+        {
+          "_id": "",
+          "fieldName": "status_product",
+          "labelName": "Tình Trạng",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Mới",
+              "Đã Sử Dụng"
+            ],
+            "multiSelect": false,
+            "placeholder": "",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "brand",
+          "labelName": "Hãng Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Ander",
+              "Asama",
+              "Baileys",
+              "Bianchi",
+              "Cannondale",
+              "Dahon",
+              "Fornix",
+              "Fury",
+              "Galaxy",
+              "Giant",
+              "Gitane",
+              "Jett",
+              "Look",
+              "Martin",
+              "Maruishi",
+              "Peugeot",
+              "Phượng Hoàng",
+              "Puch",
+              "Royal baby",
+              "Sportlink",
+              "Starider",
+              "Stitch",
+              "Strongman",
+              "Tacke",
+              "Thống Nhất",
+              "Totem",
+              "Trinx",
+              "Twitter",
+              "Khác"
+            ],
+            "multiSelect": false,
+            "placeholder": "",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "types",
+          "labelName": "Loại Xe Đạp",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Xe đạp thể thao",
+              "Xe đạp trẻ em",
+              "Xe đạp phổ thông",
+              "Xe đạp khác"
+            ],
+            "multiSelect": false,
+            "placeholder": "",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "type_of_sport",
+          "labelName": "Dòng xe đạp thể thao",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Xe đạp địa hình",
+              "Fixed gear",
+              "Xe đạp đua",
+              "Touring",
+              "BMX",
+              "Xe đạp đường phố",
+              "Xe thể thao mini",
+              "Khác"
+            ],
+            "multiSelect": false,
+            "placeholder": "",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "types",
+            "requiredOptions": {
+              "types": [
+                "Xe đạp thể thao"
+              ]
+            },
+            "depends": {
+              "types": [
+                "Xe đạp thể thao"
+              ]
+            }
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "product_origin",
+          "labelName": "Xuất Xứ",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Nhật Bản",
+              "Đài Loan",
+              "Đức",
+              "Mỹ",
+              "Pháp",
+              "Thái Lan",
+              "Trung Quốc",
+              "Việt Nam",
+              "Ý",
+              "Khác"
+            ],
+            "multiSelect": false,
+            "placeholder": "",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {}
+          },
+          "style": {
+            "col": 6
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "product_color",
+          "labelName": "Màu Sắc",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Đen",
+              "Trắng",
+              "Xanh dương",
+              "Xanh lá",
+              "Nâu",
+              "Xám",
+              "Cam",
+              "Hồng",
+              "Tím",
+              "Đỏ",
+              "Bạc",
+              "Vàng",
+              "Phối hợp"
+            ],
+            "multiSelect": false,
+            "placeholder": "",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {}
+          },
+          "style": {
+            "col": 6
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "size",
+          "labelName": "Kích Thước Khung",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "XS (43 cm)",
+              "S (46.5 cm)",
+              "M ( 50 cm)",
+              "L (55.5 cm)",
+              "XL ( 58.5 cm)"
+            ],
+            "multiSelect": false,
+            "placeholder": "",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {}
+          },
+          "style": {
+            "col": 6
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "material",
+          "labelName": "Chất liệu",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Thép",
+              "Carbon",
+              "Inox",
+              "Nhôm",
+              "Sắt",
+              "Titanium"
+            ],
+            "multiSelect": false,
+            "placeholder": "",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {}
+          },
+          "style": {
+            "col": 6
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "vehicle_guarantee",
+          "labelName": "Bảo Hành",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Hết bảo hành",
+              "< 3 tháng",
+              "3 tháng",
+              "6 tháng",
+              "18 tháng",
+              "24 tháng",
+              "> 24 tháng"
+            ],
+            "multiSelect": false,
+            "placeholder": "",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        }
+      ]
+    }
+  ],
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-10-29T19:08:38.573Z"
+  },
+  "updated_at": {
+    "$date": "2023-11-04T08:43:06.455Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6547d46d954af84b1f744ce6"
+  },
+  "name": "Ô tô",
+  "parent": "65377e0d78e87e93c6d11cc8",
+  "icon": "directions_car",
+  "advancedSchemaInfo": [
+    {
+      "title": "Thông tin chi tiết",
+      "fields": [
+        {
+          "fieldName": "status_product",
+          "labelName": "Tình Trạng",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Mới",
+              "Đã Sử Dụng"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "fieldName": "brand",
+          "labelName": "Hãng Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Acura",
+              "Alfa Romeo",
+              "Asia",
+              "Aston Martin",
+              "Audi",
+              "Baic",
+              "Bentley",
+              "BMW",
+              "Buick",
+              "BYD",
+              "Cadillac",
+              "Changan",
+              "Chery",
+              "Chevrolet",
+              "Chrysler",
+              "Citroen",
+              "Daewoo",
+              "Daihatsu",
+              "Dodge",
+              "Ferrari",
+              "Fiat",
+              "Ford",
+              "Gaz",
+              "Geely",
+              "GMC",
+              "Haima",
+              "Haval",
+              "Honda",
+              "HongQi",
+              "Hummer",
+              "Hyundai",
+              "Infiniti",
+              "Isuzu",
+              "Jaguar",
+              "Jeep",
+              "Kia",
+              "Lada",
+              "Lamborghini",
+              "LandRover",
+              "Lexus",
+              "Lifan",
+              "Lincoln",
+              "Luxgen",
+              "Man",
+              "Maserati",
+              "Maybach",
+              "Mazda",
+              "Mekong",
+              "Mercedes Benz",
+              "Mercury",
+              "MG",
+              "Mini",
+              "Mitsubishi",
+              "Nissan",
+              "Opel",
+              "Peugeot",
+              "Pontiac",
+              "Porsche",
+              "Proton",
+              "RAM",
+              "Renault",
+              "Reult",
+              "Rolls Royce",
+              "Rover",
+              "Samsung",
+              "Scion",
+              "Skoda",
+              "Smart",
+              "Ssangyong",
+              "Subaru",
+              "Suzuki",
+              "SYM",
+              "Tesla",
+              "Toyota",
+              "UAZ",
+              "Vinfast",
+              "Volkswagen",
+              "Volvo",
+              "Zotye",
+              "Hãng khác"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "fieldName": "model",
+          "labelName": "Dòng Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "brand",
+            "reference": {
+              "brand": {
+                "Acura": [
+                  "CL",
+                  "EL",
+                  "ILX",
+                  "Intergra",
+                  "Legend",
+                  "MDX",
+                  "RDX",
+                  "RL",
+                  "RLX",
+                  "TL",
+                  "TLX",
+                  "TSX",
+                  "Vigor",
+                  "ZDX",
+                  "Dòng khác"
+                ],
+                "Alfa Romeo": [
+                  "159",
+                  "GT",
+                  "Spider",
+                  "Dòng khác"
+                ],
+                "Asia": [
+                  "Dòng khác"
+                ],
+                "Aston Martin": [
+                  "DB11",
+                  "DB7",
+                  "DB9",
+                  "DBX707",
+                  "Lagonda",
+                  "Rapide",
+                  "Vanquish",
+                  "Vantage",
+                  "Virage",
+                  "Zagato",
+                  "Dòng khác"
+                ],
+                "Audi": [
+                  "100",
+                  "200",
+                  "80",
+                  "90",
+                  "A1",
+                  "A2",
+                  "A3",
+                  "A4",
+                  "A5",
+                  "A6",
+                  "A7",
+                  "A8",
+                  "Allroad",
+                  "Cabriolet",
+                  "Coupe",
+                  "E-tron GT",
+                  "Q2",
+                  "Q3",
+                  "Q5",
+                  "Q7",
+                  "Q8",
+                  "Quattro",
+                  "R8",
+                  "RS",
+                  "S8",
+                  "TT",
+                  "V8",
+                  "Dòng khác"
+                ],
+                "Baic": [
+                  "Beijing X7",
+                  "BJ100 Concept",
+                  "BJ40",
+                  "CC",
+                  "D50",
+                  "Q7",
+                  "S3",
+                  "X65",
+                  "Dòng khác"
+                ],
+                "Bentley": [
+                  "Azure",
+                  "Bentayga",
+                  "Brooklands",
+                  "Continental",
+                  "Flying Spur",
+                  "Mulsanne",
+                  "Dòng khác"
+                ],
+                "BMW": [
+                  "1 Series",
+                  "2 Series",
+                  "3 Series",
+                  "4 Series",
+                  "5 Series",
+                  "6 Series",
+                  "7 Series",
+                  "8 Series",
+                  "Alpina",
+                  "i3",
+                  "i4",
+                  "i7",
+                  "i8",
+                  "iX",
+                  "M2",
+                  "M3",
+                  "M4",
+                  "M5",
+                  "M6",
+                  "M Coupe",
+                  "X1",
+                  "X2",
+                  "X3",
+                  "X4",
+                  "X5",
+                  "X6",
+                  "X7",
+                  "Z3",
+                  "Z4",
+                  "Z4 Roadster",
+                  "Z8",
+                  "Dòng khác"
+                ],
+                "Buick": [
+                  "Cascada",
+                  "Electra",
+                  "Enclave",
+                  "Encore",
+                  "Encore GX",
+                  "Envision",
+                  "LaCrosse",
+                  "Lasabre",
+                  "Regal",
+                  "Skylark",
+                  "Verano",
+                  "Dòng khác"
+                ],
+                "BYD": [
+                  "F0",
+                  "Dòng khác"
+                ],
+                "Cadillac": [
+                  "Allante",
+                  "ATS",
+                  "Catera",
+                  "CT4",
+                  "CT5",
+                  "CT6",
+                  "CTS",
+                  "Deville",
+                  "ELR",
+                  "Escalade",
+                  "Fleetwood",
+                  "Lyriq",
+                  "Seville",
+                  "SRX",
+                  "STS",
+                  "XT4",
+                  "XT5",
+                  "XT6",
+                  "XTS",
+                  "Dòng khác"
+                ],
+                "Changan": [
+                  "CS35",
+                  "CX20",
+                  "Eado",
+                  "G50",
+                  "Honor",
+                  "Dòng khác"
+                ],
+                "Chery": [
+                  "QQ3",
+                  "Dòng khác"
+                ],
+                "Chevrolet": [
+                  "Astro",
+                  "Avanlanche",
+                  "Aveo",
+                  "Beretta",
+                  "Blazer",
+                  "Camaro",
+                  "Caprice",
+                  "Captiva",
+                  "Cavalier",
+                  "Chevyvan",
+                  "Colorado",
+                  "Corsica",
+                  "Corvette",
+                  "Cruze",
+                  "Explorer",
+                  "Express",
+                  "Impala",
+                  "Ipanema",
+                  "Kalos",
+                  "Lacetti",
+                  "Lumina",
+                  "Malibu",
+                  "Matiz",
+                  "Nubira",
+                  "Orlando",
+                  "Prizm",
+                  "S 10",
+                  "Silverado",
+                  "Spark",
+                  "SSR",
+                  "Suburban",
+                  "Tracker",
+                  "Trailblazer",
+                  "Trax",
+                  "Venture",
+                  "Vivant",
+                  "Dòng khác"
+                ],
+                "Chrysler": [
+                  "200",
+                  "300C",
+                  "300M",
+                  "Cruiser",
+                  "Grand Voyager",
+                  "Intrepid",
+                  "Jeep Cherokee",
+                  "LeBaron",
+                  "Neon",
+                  "New Yorker",
+                  "PT Cruiser",
+                  "Sebring",
+                  "Stratus",
+                  "Voyager",
+                  "Dòng khác"
+                ],
+                "Citroen": [
+                  "AX",
+                  "C1",
+                  "C2",
+                  "C3",
+                  "CX",
+                  "DS3",
+                  "XM",
+                  "ZX",
+                  "Dòng khác"
+                ],
+                "Daewoo": [
+                  "Aranos",
+                  "Arcadia",
+                  "Brougham",
+                  "Chairman",
+                  "Cielo",
+                  "Damas",
+                  "Espero",
+                  "Evanda",
+                  "Gentra",
+                  "GentraX",
+                  "Istana",
+                  "Kalos",
+                  "Karando",
+                  "Labo",
+                  "Lacetti",
+                  "Lanos",
+                  "Leganza",
+                  "Lublin",
+                  "Magnus",
+                  "Matiz",
+                  "Musso",
+                  "Nexia",
+                  "Nubira",
+                  "Polonez",
+                  "Prince",
+                  "Racer",
+                  "Rexton",
+                  "Rezzo",
+                  "Tico",
+                  "Winstorm",
+                  "Dòng khác"
+                ],
+                "Daihatsu": [
+                  "Ayla",
+                  "Charade",
+                  "Citivan",
+                  "Gran Max",
+                  "Hijet",
+                  "Sirion",
+                  "Terios",
+                  "Dòng khác"
+                ],
+                "Dodge": [
+                  "Calibre",
+                  "Caravan",
+                  "Challenger",
+                  "Dakota",
+                  "Durango",
+                  "Grand Caravan",
+                  "Journey",
+                  "Neon",
+                  "Ram",
+                  "Stealth",
+                  "Viper",
+                  "Voyager",
+                  "Dòng khác"
+                ],
+                "Ferrari": [
+                  "456",
+                  "458",
+                  "575",
+                  "California",
+                  "F 355",
+                  "F 360",
+                  "F 512",
+                  "Maranello",
+                  "Testarossa",
+                  "Dòng khác"
+                ],
+                "Fiat": [
+                  "124 Spider",
+                  "126",
+                  "500",
+                  "Albea",
+                  "Bravo",
+                  "Cinquecento",
+                  "Coupe",
+                  "Doblo",
+                  "Ducato",
+                  "Punto",
+                  "Regata",
+                  "Seicento",
+                  "Siena",
+                  "Strada",
+                  "Talento",
+                  "Tempra",
+                  "Tipo",
+                  "Uno",
+                  "Dòng khác"
+                ],
+                "Ford": [
+                  "Acononline",
+                  "Aerostar",
+                  "Aspire",
+                  "Bronco",
+                  "Capri",
+                  "Caravan",
+                  "Cargo",
+                  "Club Wagon",
+                  "Contour",
+                  "Courier",
+                  "Crown Victoria",
+                  "EcoSport",
+                  "Edge",
+                  "Escape",
+                  "Escort",
+                  "Espedition",
+                  "Everest",
+                  "Explorer",
+                  "Express",
+                  "F 150",
+                  "F 350",
+                  "F 450",
+                  "F 700",
+                  "Fiesta",
+                  "Flex",
+                  "Focus",
+                  "Focus C Max",
+                  "Fucion",
+                  "Galaxie",
+                  "Ka",
+                  "Laser",
+                  "Maverick",
+                  "Mondeo",
+                  "Mustang",
+                  "Orion",
+                  "Probe",
+                  "Puma",
+                  "Ranger",
+                  "Sierra",
+                  "Taurus",
+                  "Tempo",
+                  "Territory",
+                  "Tourneo",
+                  "Transit",
+                  "Windstar",
+                  "Dòng khác"
+                ],
+                "Gaz": [
+                  "69",
+                  "Gazele",
+                  "Volga",
+                  "Dòng khác"
+                ],
+                "Geely": [
+                  "Emgrand",
+                  "Englon",
+                  "Dòng khác"
+                ],
+                "GMC": [
+                  "Acadia",
+                  "Canyon",
+                  "Hummer",
+                  "Savana",
+                  "Sierra 1500",
+                  "Terrian",
+                  "Yukon",
+                  "Dòng khác"
+                ],
+                "Haima": [
+                  "2",
+                  "3",
+                  "7",
+                  "Freema",
+                  "Fstar",
+                  "M3",
+                  "M8",
+                  "S5",
+                  "S7",
+                  "Dòng khác"
+                ],
+                "Haval": [
+                  "Dòng khác",
+                  "H6"
+                ],
+                "Honda": [
+                  "Accord",
+                  "Brio",
+                  "BR-V",
+                  "City",
+                  "Civic",
+                  "Clarity",
+                  "Concerto",
+                  "CR V",
+                  "CR X",
+                  "CR Z",
+                  "Domani",
+                  "Element",
+                  "FIT",
+                  "HR-V",
+                  "Insight",
+                  "Integra",
+                  "Jazz",
+                  "Legend",
+                  "Life",
+                  "Mobilo",
+                  "NSX",
+                  "Odyssey",
+                  "Passport",
+                  "Pilot",
+                  "Prelude",
+                  "S2000",
+                  "Shuttle",
+                  "Stream",
+                  "Torneo",
+                  "Vigor",
+                  "Z",
+                  "Dòng khác"
+                ],
+                "HongQi": [
+                  "E-HS9",
+                  "H9",
+                  "Dòng khác"
+                ],
+                "Hummer": [
+                  "H2",
+                  "H3",
+                  "Dòng khác"
+                ],
+                "Hyundai": [
+                  "Accent",
+                  "Atos",
+                  "Avante",
+                  "Azera",
+                  "Centennial",
+                  "Click",
+                  "County",
+                  "Coupe",
+                  "Creta",
+                  "Custin",
+                  "Dynasty",
+                  "Elantra",
+                  "eMighty",
+                  "Eon",
+                  "Equus",
+                  "Excel",
+                  "Galloper",
+                  "Genesis",
+                  "Getz",
+                  "Gold",
+                  "Grandeur",
+                  "Grand i10",
+                  "Grand Starex",
+                  "H 1",
+                  "i20",
+                  "i30",
+                  "i40",
+                  "Innovation",
+                  "Ioniq 5",
+                  "Kona",
+                  "Lantra",
+                  "Lavita",
+                  "Libero",
+                  "Maxcruz",
+                  "Mighty",
+                  "Palisade",
+                  "Pony",
+                  "Santa Fe",
+                  "S-Coupe",
+                  "Solati",
+                  "Sonata",
+                  "Sota",
+                  "Starex",
+                  "Stargazer",
+                  "Terracan",
+                  "Tiburon",
+                  "Trajet",
+                  "Tucson",
+                  "Tuscani",
+                  "Universe",
+                  "Universe Xpress Luxury",
+                  "Veloster",
+                  "Veracruz",
+                  "Verna",
+                  "Xcent",
+                  "XG",
+                  "Dòng khác"
+                ],
+                "Infiniti": [
+                  "EX",
+                  "FX",
+                  "G35",
+                  "G37",
+                  "Q45",
+                  "Q50",
+                  "Q60",
+                  "QX",
+                  "QX60",
+                  "QX70",
+                  "QX80",
+                  "Dòng khác"
+                ],
+                "Isuzu": [
+                  "Amigo",
+                  "Ascender",
+                  "Aska",
+                  "D Cargo",
+                  "Dmax",
+                  "FVR",
+                  "Gemini",
+                  "Hi lander",
+                  "Midi",
+                  "Mu X",
+                  "NLR",
+                  "NMR",
+                  "NPR",
+                  "NQR",
+                  "Pick up",
+                  "QKR",
+                  "Rodeo",
+                  "Trooper",
+                  "Turkuaz",
+                  "Dòng khác"
+                ],
+                "Jaguar": [
+                  "E Type",
+                  "F PACE",
+                  "F Type",
+                  "S Type",
+                  "XE",
+                  "XF",
+                  "XJ series",
+                  "XK series",
+                  "X Type",
+                  "Dòng khác"
+                ],
+                "Jeep": [
+                  "A2",
+                  "Cherokee",
+                  "CJ",
+                  "Compass",
+                  "Grand Cherokee",
+                  "Liberty",
+                  "Patriot",
+                  "Pickup",
+                  "Renegade",
+                  "Wrangler",
+                  "Dòng khác"
+                ],
+                "Kia": [
+                  "Avella",
+                  "Cadenza",
+                  "Carens",
+                  "Carnival",
+                  "CD5",
+                  "Cerato",
+                  "Cerato Koup",
+                  "Clarus",
+                  "Concord",
+                  "Enterprise",
+                  "Forte",
+                  "Jeep",
+                  "Joice",
+                  "K3",
+                  "K5",
+                  "K7",
+                  "Lotze",
+                  "Magentis",
+                  "Morning",
+                  "Opirus",
+                  "Optima",
+                  "Picanto",
+                  "Potentia",
+                  "Pregio",
+                  "Pride",
+                  "Quoris",
+                  "Ray",
+                  "Retona",
+                  "Rio",
+                  "Roadster",
+                  "Rondo",
+                  "Sedona",
+                  "Seltos",
+                  "Sephia",
+                  "Soluto",
+                  "Sonet",
+                  "Sorento",
+                  "Soul",
+                  "Spectra",
+                  "Sportage",
+                  "Visto",
+                  "Dòng khác"
+                ],
+                "Lada": [
+                  "110",
+                  "2104",
+                  "2105",
+                  "2106",
+                  "2107",
+                  "2108",
+                  "2109",
+                  "2112",
+                  "2121",
+                  "320",
+                  "4x4",
+                  "Granta",
+                  "Kalina",
+                  "Largus",
+                  "Niva",
+                  "Priora",
+                  "Samara",
+                  "Vesta",
+                  "XRay",
+                  "Dòng khác"
+                ],
+                "Lamborghini": [
+                  "Aventador",
+                  "Diablo",
+                  "Gallado",
+                  "Huracan",
+                  "Murcielago",
+                  "Urus",
+                  "Dòng khác"
+                ],
+                "LandRover": [
+                  "Defender",
+                  "Discovery",
+                  "Freelander",
+                  "LR2",
+                  "Range Rover",
+                  "Range Rover Evoque",
+                  "Range Rover Sport",
+                  "Range Rover Velar",
+                  "Range Rover Vogue",
+                  "Dòng khác"
+                ],
+                "Lexus": [
+                  "CT",
+                  "ES",
+                  "GS",
+                  "GX",
+                  "HS",
+                  "IS",
+                  "LC",
+                  "LM350",
+                  "LS",
+                  "LX",
+                  "LX 600",
+                  "NX",
+                  "RC",
+                  "RX",
+                  "SC",
+                  "SL",
+                  "UX",
+                  "Dòng khác"
+                ],
+                "Lifan": [
+                  "520",
+                  "620",
+                  "S5",
+                  "Dòng khác"
+                ],
+                "Lincoln": [
+                  "Aviator",
+                  "Continental",
+                  "Navigator",
+                  "Town car",
+                  "Dòng khác"
+                ],
+                "Luxgen": [
+                  "5",
+                  "7 MPV",
+                  "7 SUV",
+                  "M7",
+                  "U6",
+                  "U7",
+                  "Dòng khác"
+                ],
+                "Man": [
+                  "CLA",
+                  "Dòng khác"
+                ],
+                "Maserati": [
+                  "Ghibli",
+                  "Grancabrio",
+                  "Gransport",
+                  "Granturismo",
+                  "Levante",
+                  "Quatroporte",
+                  "Dòng khác"
+                ],
+                "Maybach": [
+                  "57",
+                  "62",
+                  "Landaulet",
+                  "S600",
+                  "Dòng khác"
+                ],
+                "Mazda": [
+                  "2",
+                  "3",
+                  "323",
+                  "323F",
+                  "5",
+                  "6",
+                  "626",
+                  "929",
+                  "Atenza",
+                  "AZ",
+                  "B series",
+                  "BT 50",
+                  "Carol",
+                  "CX 3",
+                  "CX-30",
+                  "CX 5",
+                  "CX 7",
+                  "CX 8",
+                  "CX 9",
+                  "Eunos",
+                  "Millenia",
+                  "MPV",
+                  "MX 3",
+                  "MX 5",
+                  "MX 6",
+                  "Pickup",
+                  "Premacy",
+                  "RX 7",
+                  "RX 8",
+                  "Tribute",
+                  "Xedos 9",
+                  "Dòng khác"
+                ],
+                "Mekong": [
+                  "Paso",
+                  "Premio",
+                  "Pronto",
+                  "Dòng khác"
+                ],
+                "Mercedes Benz": [
+                  "190",
+                  "A Class",
+                  "AMG",
+                  "Atego",
+                  "B Class",
+                  "C Class",
+                  "CLA Class",
+                  "CL Class",
+                  "CLK Class",
+                  "CLS Class",
+                  "E Class",
+                  "G Class",
+                  "GLA Class",
+                  "GLB",
+                  "GLC",
+                  "GLC Class",
+                  "GL Class",
+                  "GLE Class",
+                  "GLK Class",
+                  "GLS Class",
+                  "GT Coupe",
+                  "Maybach",
+                  "MB",
+                  "M Class",
+                  "ML Class",
+                  "R Class",
+                  "S Class",
+                  "SL Class",
+                  "SLK Class",
+                  "SLR Mclaren",
+                  "Sprinter",
+                  "SR Class",
+                  "Vaneo",
+                  "V Class",
+                  "Viano",
+                  "Vito",
+                  "Dòng khác"
+                ],
+                "Mercury": [
+                  "Sable",
+                  "Topaz",
+                  "Villager",
+                  "Dòng khác"
+                ],
+                "MG": [
+                  "350C",
+                  "5",
+                  "6",
+                  "Express",
+                  "HS",
+                  "ZS",
+                  "ZT",
+                  "Dòng khác"
+                ],
+                "Mini": [
+                  "Clubman",
+                  "Cooper",
+                  "One",
+                  "Dòng khác"
+                ],
+                "Mitsubishi": [
+                  "3000GT",
+                  "Airtek",
+                  "Attrage",
+                  "Challenger",
+                  "Chariot",
+                  "Colt",
+                  "Diamante",
+                  "Dion",
+                  "Eclipse",
+                  "EK Wagon",
+                  "Galant",
+                  "Grandis",
+                  "Grunder",
+                  "GTO",
+                  "Hover",
+                  "IO",
+                  "Jeep",
+                  "Jolie",
+                  "L200",
+                  "L300",
+                  "L400",
+                  "Lancer",
+                  "Libero",
+                  "Mirage",
+                  "Montero",
+                  "Outlander",
+                  "Outlander Sport",
+                  "Pajero",
+                  "Pajero Sport",
+                  "Santamo",
+                  "Savrin",
+                  "Sigma",
+                  "Space Gear",
+                  "Starion",
+                  "Triton",
+                  "Veryca",
+                  "XFC",
+                  "Xpander",
+                  "Xpander Cross",
+                  "Zinger",
+                  "Dòng khác"
+                ],
+                "Nissan": [
+                  "100NX",
+                  "200SX",
+                  "240SX",
+                  "300ZX",
+                  "350Z",
+                  "370Z",
+                  "Almera",
+                  "Altima",
+                  "Ariya",
+                  "Avenir",
+                  "Bluebird",
+                  "Cedric",
+                  "Cefiro",
+                  "Cima",
+                  "Elgrand",
+                  "Frontier",
+                  "Gloria",
+                  "Grand livina",
+                  "GT R",
+                  "Juke",
+                  "Kicks",
+                  "Lago",
+                  "Laurel",
+                  "Leaf",
+                  "Liberty",
+                  "Livina",
+                  "Maxima",
+                  "Micra",
+                  "Moco",
+                  "Murano",
+                  "Navara",
+                  "NV",
+                  "Pathfinder",
+                  "Patrol",
+                  "Pick up",
+                  "Pixo",
+                  "Prairie",
+                  "Presage",
+                  "President",
+                  "Primastar",
+                  "Primera",
+                  "Pulsar",
+                  "Qashqai",
+                  "Quest",
+                  "Rasheen",
+                  "Rogue",
+                  "Safari",
+                  "Sentra",
+                  "Serena",
+                  "Silvia",
+                  "Skyline",
+                  "Stagea",
+                  "Sunny",
+                  "Teana",
+                  "Terrano",
+                  "Tiida",
+                  "Tino",
+                  "Urvan",
+                  "Vanette",
+                  "X Terra",
+                  "X trail",
+                  "Dòng khác"
+                ],
+                "Opel": [
+                  "Antara",
+                  "Astra",
+                  "Combo",
+                  "Corsa",
+                  "GT",
+                  "Omega",
+                  "Record",
+                  "Tigra",
+                  "Vectra",
+                  "Dòng khác"
+                ],
+                "Peugeot": [
+                  "107",
+                  "2008",
+                  "205",
+                  "206",
+                  "207",
+                  "208",
+                  "3008",
+                  "305",
+                  "306",
+                  "307",
+                  "308",
+                  "309",
+                  "404",
+                  "405",
+                  "406",
+                  "408",
+                  "5008",
+                  "505",
+                  "508",
+                  "605",
+                  "607",
+                  "Boxer",
+                  "J5",
+                  "RCZ",
+                  "Traveller",
+                  "Dòng khác"
+                ],
+                "Pontiac": [
+                  "Aztek",
+                  "Fiero",
+                  "Firebird",
+                  "Solstice",
+                  "Trans sport",
+                  "Dòng khác"
+                ],
+                "Porsche": [
+                  "718",
+                  "911",
+                  "Boxster",
+                  "Carrera",
+                  "Cayenne",
+                  "Cayman",
+                  "Macan",
+                  "Panamera",
+                  "Taycan",
+                  "Dòng khác"
+                ],
+                "Proton": [
+                  "Arena",
+                  "Perdana",
+                  "Tiara",
+                  "Wira",
+                  "Dòng khác"
+                ],
+                "RAM": [
+                  "1500",
+                  "Dòng khác"
+                ],
+                "Renault": [
+                  "11",
+                  "19",
+                  "21",
+                  "25",
+                  "Clio",
+                  "Duster",
+                  "Fluence",
+                  "Kangoo",
+                  "Koleos",
+                  "Laguna",
+                  "Latitude",
+                  "Logan",
+                  "Megane",
+                  "Safrane",
+                  "Sandero",
+                  "Sport Spider",
+                  "Talisman",
+                  "Trafic",
+                  "Wind",
+                  "Dòng khác"
+                ],
+                "Reult": [
+                  "Sandero",
+                  "Dòng khác"
+                ],
+                "Rolls Royce": [
+                  "Ghost",
+                  "Park ward",
+                  "Phantom",
+                  "Wraith",
+                  "Dòng khác"
+                ],
+                "Rover": [
+                  "100",
+                  "200",
+                  "400",
+                  "800",
+                  "Dòng khác"
+                ],
+                "Samsung": [
+                  "QM5",
+                  "SM3",
+                  "SM5",
+                  "SM7",
+                  "Dòng khác"
+                ],
+                "Scion": [
+                  "Tc",
+                  "Xd",
+                  "Dòng khác"
+                ],
+                "Skoda": [
+                  "Dòng khác",
+                  "Karoq",
+                  "Kodiaq"
+                ],
+                "Smart": [
+                  "Coupe",
+                  "Forfour",
+                  "Fortwo",
+                  "Roadster",
+                  "Dòng khác"
+                ],
+                "Ssangyong": [
+                  "Actyon",
+                  "Chairman",
+                  "Family",
+                  "Istana",
+                  "Korando",
+                  "Kyron",
+                  "Musso",
+                  "Rexton",
+                  "Stavic",
+                  "Tivoli",
+                  "XLV",
+                  "Dòng khác"
+                ],
+                "Subaru": [
+                  "BRZ",
+                  "Forester",
+                  "Impreza",
+                  "Legacy",
+                  "Levord",
+                  "Levorg",
+                  "Outback",
+                  "Tribeca",
+                  "WRX",
+                  "XV",
+                  "Dòng khác"
+                ],
+                "Suzuki": [
+                  "Aerio",
+                  "Alto",
+                  "APV",
+                  "Balenno",
+                  "Celerio",
+                  "Ciaz",
+                  "Cultis wagon",
+                  "Ertiga",
+                  "Grand vitara",
+                  "Liana",
+                  "Samirai",
+                  "SJ",
+                  "Swift",
+                  "Twin",
+                  "Vitara",
+                  "Wagon R+",
+                  "XL 7",
+                  "Dòng khác"
+                ],
+                "SYM": [
+                  "T1000",
+                  "T880",
+                  "V11",
+                  "V5",
+                  "Dòng khác"
+                ],
+                "Tesla": [
+                  "3",
+                  "S",
+                  "X",
+                  "Dòng khác"
+                ],
+                "Toyota": [
+                  "4 Runner",
+                  "86",
+                  "Allion",
+                  "Alphard",
+                  "Altezza",
+                  "Aristo",
+                  "Aurion",
+                  "Avalon",
+                  "Avanza",
+                  "Avensis",
+                  "Aygo",
+                  "Brevis",
+                  "Caldina",
+                  "Cami",
+                  "Camry",
+                  "Carina",
+                  "Celica",
+                  "Century",
+                  "Chaser",
+                  "Corolla",
+                  "Corolla Altis",
+                  "Corolla Cross",
+                  "Corona",
+                  "Cressida",
+                  "Cresta",
+                  "Crown",
+                  "Estima",
+                  "FJ Cruiser",
+                  "Fortuner",
+                  "Hiace",
+                  "Highlander",
+                  "Hilux",
+                  "Innova",
+                  "Innova Cross",
+                  "Ipsum",
+                  "IQ",
+                  "Land Cruiser",
+                  "Land Cruiser Prado",
+                  "Liteace",
+                  "Mark II",
+                  "Matrix",
+                  "Mega Cruiser",
+                  "MR 2",
+                  "Picnic",
+                  "Platz",
+                  "Prado",
+                  "Previa",
+                  "Prius",
+                  "Progres",
+                  "Raize",
+                  "Raum",
+                  "RAV4",
+                  "Rush",
+                  "Sequoia",
+                  "Sera",
+                  "Sienna",
+                  "Soarer",
+                  "Solara",
+                  "Starlet",
+                  "Supra",
+                  "Tacoma",
+                  "Tercel",
+                  "Townace",
+                  "Tundra",
+                  "Veloz",
+                  "Veloz Cross",
+                  "Venza",
+                  "Verossa",
+                  "Vios",
+                  "Vista",
+                  "Wigo",
+                  "Wish",
+                  "XA",
+                  "Yaris",
+                  "Yaris Verso",
+                  "Zace",
+                  "Dòng khác"
+                ],
+                "UAZ": [
+                  "Hunter",
+                  "Patriot",
+                  "Pickup",
+                  "Dòng khác"
+                ],
+                "Vinfast": [
+                  "Fadil",
+                  "Lux A2.0",
+                  "Lux SA2.0",
+                  "President",
+                  "VF3",
+                  "VF5",
+                  "VF5 Plus",
+                  "VF6",
+                  "VF8",
+                  "VF9",
+                  "VFe34",
+                  "Dòng khác"
+                ],
+                "Volkswagen": [
+                  "Beetle",
+                  "Bora",
+                  "California",
+                  "Dòng khác",
+                  "Eos",
+                  "Golf",
+                  "Jetta",
+                  "Multivan",
+                  "New Beetle",
+                  "Passat",
+                  "Phaeton",
+                  "Polo",
+                  "Routan",
+                  "Scirocco",
+                  "Sharan",
+                  "Solo",
+                  "T-Cross",
+                  "Teramont",
+                  "Tiguan",
+                  "Touareg",
+                  "Transporter",
+                  "Vento",
+                  "Virtus"
+                ],
+                "Volvo": [
+                  "340",
+                  "360",
+                  "460",
+                  "740",
+                  "760",
+                  "850",
+                  "940",
+                  "960",
+                  "C70",
+                  "S60",
+                  "S90",
+                  "V70",
+                  "XC40",
+                  "XC60",
+                  "XC90",
+                  "V90 Cross Country",
+                  "V60 Cross Country",
+                  "Dòng khác"
+                ],
+                "Zotye": [
+                  "T600",
+                  "T700",
+                  "T800",
+                  "Z100",
+                  "Z300",
+                  "Z500",
+                  "Dòng khác"
+                ],
+                "Hãng khác": [
+                  "Dòng khác"
+                ]
+              }
+            },
+            "isReference": true,
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "mfdate",
+          "labelName": "Năm Sản Xuất",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "2023",
+              "2022",
+              "2021",
+              "2020",
+              "2019",
+              "2018",
+              "2017",
+              "2016",
+              "2015",
+              "2014",
+              "2013",
+              "2012",
+              "2011",
+              "2010",
+              "2009",
+              "2008",
+              "2007",
+              "2006",
+              "2005",
+              "2004",
+              "2003",
+              "2002",
+              "2001",
+              "2000",
+              "1999",
+              "1998",
+              "1997",
+              "1996",
+              "1995",
+              "1994",
+              "1993",
+              "1992",
+              "1991",
+              "1990",
+              "1989",
+              "1988",
+              "1987",
+              "1986",
+              "1985",
+              "1984",
+              "1983",
+              "1982",
+              "1981",
+              "trước năm 1980"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "gearbox",
+          "labelName": "Hộp Số",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Tự động",
+              "Số sàn",
+              "Bán tự động"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "fuel",
+          "labelName": "Nhiên Liệu",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Xăng",
+              "Dầu",
+              "Động cơ Hybrid",
+              "Điện"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "origin",
+          "labelName": "Xuất Xứ",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Việt Nam",
+              "Ấn Độ",
+              "Hàn Quốc",
+              "Thái Lan",
+              "Nhật Bản",
+              "Trung Quốc",
+              "Mỹ",
+              "Đức",
+              "Đài Loan",
+              "Nước khác"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "cartype",
+          "labelName": "Kiểu Dáng",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Sedan",
+              "SUV / Cross over",
+              "Hatchback",
+              "Pick-up (bán tải)",
+              "Minivan (MPV)",
+              "Van",
+              "Coupe (2 cửa)",
+              "Mui trần",
+              "Kiểu dáng khác"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "carseats",
+          "labelName": "Số Chổ",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "2",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "12",
+              "14",
+              "16",
+              "Khác"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "_id": "",
+          "fieldName": "carcolor",
+          "labelName": "Màu Sắc",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Trắng",
+              "Đen",
+              "Bạc",
+              "Cam",
+              "Đỏ",
+              "Xanh dương",
+              "Vàng",
+              "Xanh lá",
+              "Hồng",
+              "Xám",
+              "Nâu",
+              "Màu khác"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        }
+      ]
+    }
+  ],
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-11-05T17:44:13.080Z"
+  },
+  "updated_at": {
+    "$date": "2023-11-05T17:44:13.080Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6547d83b954af84b1f744d72"
+  },
+  "name": "Xe Tải, Xe Ben",
+  "parent": "65377e0d78e87e93c6d11cc8",
+  "icon": "local_shipping",
+  "advancedSchemaInfo": [
+    {
+      "title": "Thông tin chi tiết",
+      "fields": [
+        {
+          "fieldName": "status_product",
+          "labelName": "Tình Trạng",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Mới",
+              "Đã Sử Dụng"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": {},
+            "reference": {},
+            "isReference": {},
+            "isRequired": true,
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "fieldName": "brand",
+          "labelName": "Hãng Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Chenglong",
+              "Chiến Thắng",
+              "Cửu Long",
+              "Daewoo",
+              "Dongben",
+              "Dongfeng",
+              "Đô Thành",
+              "FAW",
+              "Forcia",
+              "Fusin",
+              "Fuso",
+              "Hino",
+              "Hoa Mai",
+              "Howo",
+              "Hyundai",
+              "Isuzu",
+              "JAC",
+              "Kamaz",
+              "KIA",
+              "Mitsubishi",
+              "Samco",
+              "Shacman",
+              "Sinotruk",
+              "Suzuki",
+              "SYM",
+              "TATA",
+              "Teraco",
+              "Thaco",
+              "Thành Hưng",
+              "TMT",
+              "Trường Giang",
+              "Veam",
+              "Vinamotor",
+              "Vinaxuki",
+              "Hãng Khác"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": true,
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "fieldName": "truckweight",
+          "labelName": "Trọng Tải",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "< 1 tấn",
+              "2 tấn",
+              "3 tấn",
+              "4 tấn",
+              "5 tấn",
+              "6 tấn",
+              "7 tấn",
+              "8 tấn",
+              "9 tấn",
+              "10 tấn",
+              "11 tấn",
+              "12 tấn",
+              "13 tấn",
+              "14 tấn",
+              "15 tấn",
+              "16 tấn",
+              "17 tấn",
+              "18 tấn",
+              "> 18 tấn"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": true,
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "fieldName": "mfdate",
+          "labelName": "Năm sản xuất",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "2023",
+              "2022",
+              "2021",
+              "2020",
+              "2019",
+              "2018",
+              "2017",
+              "2016",
+              "2015",
+              "2014",
+              "2013",
+              "2012",
+              "2011",
+              "2010",
+              "2009",
+              "2008",
+              "2007",
+              "2006",
+              "2005",
+              "2004",
+              "2003",
+              "2002",
+              "2001",
+              "2000",
+              "1999",
+              "1998",
+              "1997",
+              "1996",
+              "1995",
+              "1994",
+              "1993",
+              "1992",
+              "1991",
+              "1990",
+              "1989",
+              "1988",
+              "1987",
+              "1986",
+              "1985",
+              "1984",
+              "1983",
+              "1982",
+              "1981",
+              "trước năm 1980"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "fieldName": "fuel",
+          "labelName": "Nhiên liệu",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Xăng",
+              "Dầu",
+              "Động cơ Hybrid"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        },
+        {
+          "fieldName": "origin",
+          "labelName": "Xuất xứ",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Nhật Bản",
+              "Đức",
+              "Hàn Quốc",
+              "Mỹ",
+              "Trung Quốc",
+              "Việt Nam",
+              "Khác"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {}
+          },
+          "style": {
+            "col": "6"
+          }
+        },
+        {
+          "fieldName": "color",
+          "labelName": "Màu sắc",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Đen",
+              "Trắng",
+              "Xanh dương",
+              "Xanh lá",
+              "Nâu",
+              "Xám",
+              "Cam",
+              "Hồng",
+              "Tím",
+              "Đỏ",
+              "Bạc",
+              "Vàng",
+              "Phối hợp"
+            ],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {
+              "": {}
+            },
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {}
+          },
+          "style": {
+            "col": "6"
+          }
+        },
+        {
+          "fieldName": "plate",
+          "labelName": "Biển số xe",
+          "fieldType": "TEXT",
+          "option": {
+            "Enum": [],
+            "multiSelect": false,
+            "textType": "TEXT",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {
+              "status_product": [
+                "Đã Sử Dụng"
+              ]
+            }
+          },
+          "style": {
+            "col": "6"
+          }
+        },
+        {
+          "fieldName": "mileage",
+          "labelName": "Số Km đã đi",
+          "fieldType": "TEXT",
+          "option": {
+            "Enum": [],
+            "multiSelect": false,
+            "textType": "NUMBER",
+            "referenceName": "",
+            "reference": {},
+            "isReference": false,
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Đã Sử Dụng"
+              ]
+            },
+            "depends": {}
+          },
+          "style": {
+            "col": 12
+          }
+        }
+      ]
+    }
+  ],
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-11-05T18:00:27.881Z"
+  },
+  "updated_at": {
+    "$date": "2023-11-05T18:44:27.226Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6547f0ce80c41fcdf539513c"
+  },
+  "name": "Xe Điện",
+  "parent": "65377e0d78e87e93c6d11cc8",
+  "icon": "electric_moped",
+  "advancedSchemaInfo": [
+    {
+      "title": "Thông tin chi tiết",
+      "fields": [
+        {
+          "fieldName": "status_product",
+          "labelName": "Tình Trạng",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Mới",
+              "Đã Sử Dụng"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {},
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395140"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395141"
+            }
+          },
+          "_id": {
+            "$oid": "6547f0ce80c41fcdf539513f"
+          }
+        },
+        {
+          "fieldName": "brand",
+          "labelName": "Hãng Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Aima",
+              "Anbico",
+              "Asama",
+              "BMX",
+              "Bridgestone",
+              "Detech",
+              "Dibao",
+              "DKBike",
+              "Giant",
+              "Hitasa",
+              "HK bike",
+              "Honda",
+              "Hyundai",
+              "Jett",
+              "Kingda",
+              "MBI",
+              "Nijia",
+              "Nioshima",
+              "Pega",
+              "Sonsu",
+              "Suzika",
+              "Trinx",
+              "Vinfast",
+              "Xiaomi",
+              "Xmen",
+              "Yadea",
+              "Yamaha",
+              "Zoomer",
+              "Khác"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {
+              "": {}
+            },
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395144"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395145"
+            }
+          },
+          "_id": {
+            "$oid": "6547f0ce80c41fcdf5395143"
+          }
+        },
+        {
+          "fieldName": "type",
+          "labelName": "Loại Xe",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Xe đạp điện",
+              "Xe máy điện",
+              "Xe điện khác"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {
+              "": {}
+            },
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395148"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395149"
+            }
+          },
+          "_id": {
+            "$oid": "6547f0ce80c41fcdf5395147"
+          }
+        },
+        {
+          "fieldName": "motor",
+          "labelName": "Động cơ",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "< 200W",
+              "200 - 250W",
+              "251 - 350 W",
+              "351 - 500 W",
+              "501 - 1000 W",
+              "> 1000 W"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {
+              "": {}
+            },
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf539514c"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf539514d"
+            }
+          },
+          "_id": {
+            "$oid": "6547f0ce80c41fcdf539514b"
+          }
+        },
+        {
+          "fieldName": "origin",
+          "labelName": "Xuất xứ",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Nhật Bản",
+              "Đài Loan",
+              "Trung Quốc",
+              "Mỹ",
+              "Pháp",
+              "Đức",
+              "Ý",
+              "Lắp ráp tại Việt Nam",
+              "Thái Lan"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {
+              "": {}
+            },
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {},
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395150"
+            }
+          },
+          "style": {
+            "col": 6,
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395151"
+            }
+          },
+          "_id": {
+            "$oid": "6547f0ce80c41fcdf539514f"
+          }
+        },
+        {
+          "fieldName": "color",
+          "labelName": "Màu Sắc",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Đen",
+              "Trắng",
+              "Xanh dương",
+              "Xanh lá",
+              "Nâu",
+              "Xám",
+              "Cam",
+              "Hồng",
+              "Tím",
+              "Đỏ",
+              "Bạc",
+              "Vàng",
+              "Phối hợp"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {
+              "": {}
+            },
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395154"
+            }
+          },
+          "style": {
+            "col": 6,
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395155"
+            }
+          },
+          "_id": {
+            "$oid": "6547f0ce80c41fcdf5395153"
+          }
+        },
+        {
+          "fieldName": "guarantee",
+          "labelName": "Bảo Hành",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Hết bảo hành",
+              "< 3 tháng",
+              "3 tháng",
+              "6 tháng",
+              "12 tháng",
+              "18 tháng",
+              "24 tháng",
+              "> 24 tháng"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {
+              "": {}
+            },
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395158"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f0ce80c41fcdf5395159"
+            }
+          },
+          "_id": {
+            "$oid": "6547f0ce80c41fcdf5395157"
+          }
+        }
+      ],
+      "_id": {
+        "$oid": "6547f0ce80c41fcdf539513d"
+      }
+    }
+  ],
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-11-05T19:45:18.876Z"
+  },
+  "updated_at": {
+    "$date": "2023-11-05T19:45:18.876Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6547f1e080c41fcdf53951d9"
+  },
+  "name": "Phụ Tùng Xe",
+  "parent": "65377e0d78e87e93c6d11cc8",
+  "icon": "construction",
+  "advancedSchemaInfo": [
+    {
+      "title": "Thông tin chi tiết",
+      "fields": [
+        {
+          "fieldName": "status_product",
+          "labelName": "Tình Trạng",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Mới",
+              "Đã Sử Dụng"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {},
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f1e080c41fcdf53951dd"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f1e080c41fcdf53951de"
+            }
+          },
+          "_id": {
+            "$oid": "6547f1e080c41fcdf53951dc"
+          }
+        },
+        {
+          "fieldName": "parts_accessories_type",
+          "labelName": "Loại phụ tùng",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Phụ tùng xe máy",
+              "Phụ tùng ô tô",
+              "Phụ tùng xe đạp",
+              "Phụ tùng xe điện",
+              "Phụ tùng xe tải/xe ben",
+              "Phụ tùng khác"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {
+              "": {}
+            },
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f1e080c41fcdf53951e1"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f1e080c41fcdf53951e2"
+            }
+          },
+          "_id": {
+            "$oid": "6547f1e080c41fcdf53951e0"
+          }
+        },
+        {
+          "fieldName": "origin",
+          "labelName": "Xuất xứ",
+          "fieldType": "DROPDOWN",
+          "option": {
+            "Enum": [
+              "Việt Nam",
+              "Ấn Độ",
+              "Hàn Quốc",
+              "Thái Lan",
+              "Nhật Bản",
+              "Trung Quốc",
+              "Mỹ",
+              "Đức",
+              "Đài Loan",
+              "Nước khác"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {
+              "": {}
+            },
+            "isRequired": false,
+            "isRequiredWithField": true,
+            "requiredFieldName": "status_product",
+            "requiredOptions": {
+              "status_product": [
+                "Mới"
+              ]
+            },
+            "depends": {},
+            "_id": {
+              "$oid": "6547f1e080c41fcdf53951e5"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f1e080c41fcdf53951e6"
+            }
+          },
+          "_id": {
+            "$oid": "6547f1e080c41fcdf53951e4"
+          }
+        }
+      ],
+      "_id": {
+        "$oid": "6547f1e080c41fcdf53951da"
+      }
+    }
+  ],
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-11-05T19:49:52.551Z"
+  },
+  "updated_at": {
+    "$date": "2023-11-05T19:49:52.551Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6547f46680c41fcdf5395204"
+  },
+  "name": "Căn Hộ/Chung Cư",
+  "parent": "6528ea14718d469d2c248066",
+  "icon": "domain",
+  "advancedSchemaInfo": [
+    {
+      "title": "Thông tin chi tiết",
+      "fields": [
+        {
+          "fieldName": "type",
+          "labelName": "Danh Mục Bất Động Sản",
+          "fieldType": "OPTION",
+          "option": {
+            "Enum": [
+              "Cần bán",
+              "Cho thuê"
+            ],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {},
+            "isRequired": true,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f46680c41fcdf5395208"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f46680c41fcdf5395209"
+            }
+          },
+          "_id": {
+            "$oid": "6547f46680c41fcdf5395207"
+          }
+        }
+      ],
+      "_id": {
+        "$oid": "6547f46680c41fcdf5395205"
+      }
+    },
+    {
+      "title": "Địa Chỉ BĐS",
+      "fields": [
+        {
+          "fieldName": "projectid",
+          "labelName": "Tên toà nhà/khu dân cư/dự án",
+          "fieldType": "TEXT",
+          "option": {
+            "Enum": [],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {},
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f46680c41fcdf539520d"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f46680c41fcdf539520e"
+            }
+          },
+          "_id": {
+            "$oid": "6547f46680c41fcdf539520c"
+          }
+        },
+        {
+          "fieldName": "location",
+          "labelName": "Địa chỉ",
+          "fieldType": "TEXT",
+          "option": {
+            "Enum": [],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {},
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f46680c41fcdf5395211"
+            }
+          },
+          "style": {
+            "col": 12,
+            "_id": {
+              "$oid": "6547f46680c41fcdf5395212"
+            }
+          },
+          "_id": {
+            "$oid": "6547f46680c41fcdf5395210"
+          }
+        }
+      ],
+      "_id": {
+        "$oid": "6547f46680c41fcdf539520a"
+      }
+    },
+    {
+      "title": "Vị Trí BĐS",
+      "fields": [
+        {
+          "fieldName": "unitnumber",
+          "labelName": "Mã Căn",
+          "fieldType": "TEXT",
+          "option": {
+            "Enum": [],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {},
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f46680c41fcdf5395216"
+            }
+          },
+          "style": {
+            "col": 6,
+            "_id": {
+              "$oid": "6547f46680c41fcdf5395217"
+            }
+          },
+          "_id": {
+            "$oid": "6547f46680c41fcdf5395215"
+          }
+        },
+        {
+          "fieldName": "block",
+          "labelName": "Block/Tháp",
+          "fieldType": "TEXT",
+          "option": {
+            "Enum": [],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {},
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f46680c41fcdf539521a"
+            }
+          },
+          "style": {
+            "col": 6,
+            "_id": {
+              "$oid": "6547f46680c41fcdf539521b"
+            }
+          },
+          "_id": {
+            "$oid": "6547f46680c41fcdf5395219"
+          }
+        },
+        {
+          "fieldName": "floornumber",
+          "labelName": "Tầng số",
+          "fieldType": "TEXT",
+          "option": {
+            "Enum": [],
+            "textType": "TEXT",
+            "referenceName": "",
+            "isReference": false,
+            "reference": {},
+            "isRequired": false,
+            "isRequiredWithField": false,
+            "requiredFieldName": "",
+            "requiredOptions": {},
+            "depends": {},
+            "_id": {
+              "$oid": "6547f46680c41fcdf539521e"
+            }
+          },
+          "style": {
+            "col": 6,
+            "_id": {
+              "$oid": "6547f46680c41fcdf539521f"
+            }
+          },
+          "_id": {
+            "$oid": "6547f46680c41fcdf539521d"
+          }
+        }
+      ],
+      "_id": {
+        "$oid": "6547f46680c41fcdf5395213"
+      }
+    }
+  ],
+  "is_delete": false,
+  "created_at": {
+    "$date": "2023-11-05T20:00:38.610Z"
+  },
+  "updated_at": {
+    "$date": "2023-11-05T20:00:38.610Z"
+  }
+}]

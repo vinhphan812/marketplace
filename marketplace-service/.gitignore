@@ -1,0 +1,6 @@
+/node_modules/
+/.vscode/
+/public/js-obfuscated/
+.env
+.idea
+package-lock.json
