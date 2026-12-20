@@ -21,7 +21,7 @@ export class SearchStore {
     @observable
     openSuggestion: boolean = false;
     @observable
-    filter: object = {};
+    filter: Record<string, any> = {};
     @observable
     size: number = 12;
     @observable

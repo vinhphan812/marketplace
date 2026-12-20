@@ -49,7 +49,10 @@ export const FieldItemEditor: FC<{
 	fields: AdvanceField[];
 }> = observer(({ data, index, removeHandle, fields }) => {
 	const handleChange = (event: SelectChangeEvent) => {
-		data.set_fieldType(FieldType[event.target.value as string]);
+		const fieldType = event.target.value;
+		if (Object.prototype.hasOwnProperty.call(FieldType, fieldType)) {
+			data.set_fieldType(FieldType[fieldType as keyof typeof FieldType]);
+		}
 	};
 
 	useEffect(() => {});
@@ -133,11 +136,19 @@ export const FieldItemEditor: FC<{
 								label={TRANSLATE_TERMS.FIELD_TYPE_LABEL}
 								onChange={handleChange}
 							>
-								{Object.keys(FieldType).map((e) => (
-									<MenuItem key={e} value={e}>
-										{TRANSLATE_TERMS[e] || e}
-									</MenuItem>
-								))}
+								{Object.keys(FieldType).map((e) => {
+									const translation =
+										TRANSLATE_TERMS[
+											e as keyof typeof TRANSLATE_TERMS
+										];
+									return (
+										<MenuItem key={e} value={e}>
+											{typeof translation === "string"
+												? translation
+												: e}
+										</MenuItem>
+									);
+								})}
 							</Select>
 						</FormControl>
 					</Grid>

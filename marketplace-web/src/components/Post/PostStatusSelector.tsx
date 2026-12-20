@@ -24,11 +24,11 @@ export const PostStatusSelector: FC<{selectHandle: (e: string) => void, selected
                   onClick={() => {selectHandle("")}}
                   variant={selectedValue == "" ? "filled" : "outlined"} />
         </Grid>
-        {Object.keys(EPostStatus).map((e, i) => {
-            return <Grid item key={i} sx={{ display: "flex", alignItems: "center" }}>
-                <Chip label={TRANSLATE_TERMS[e]} color={getPostStatusColor(e)}
-                      onClick={() => {selectHandle(e)}}
-                      variant={selectedValue == e ? "filled" : "outlined"} />
+        {Object.values(EPostStatus).map((status) => {
+            return <Grid item key={status} sx={{ display: "flex", alignItems: "center" }}>
+                <Chip label={TRANSLATE_TERMS[status]} color={getPostStatusColor(status)}
+                      onClick={() => {selectHandle(status)}}
+                      variant={selectedValue == status ? "filled" : "outlined"} />
             </Grid>
         })}
     </>

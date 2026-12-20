@@ -22,7 +22,8 @@ export const SelectorFieldsEditor: FC<{data: AdvanceField, fields: AdvanceField[
             const referenceName: string = values[0] as string;
             const advanceField: AdvanceField = new AdvanceField(fields.find((e) => e.fieldName == data.option.referenceName));
             const reference = advanceField.option.Enum.reduce((r, e) => {
-                return [...r, { name: [e], option: data.option.reference[e] ? data.option.reference[e] || [] : [] }] as Reference[];
+                const existing = data.option.reference.find((item) => item.name[0] === e);
+                return [...r, { name: [e], option: existing?.option || [] }] as Reference[];
             }, [] as Reference[]);
             console.log(reference)
             data.option.set_reference(reference);

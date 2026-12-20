@@ -19,7 +19,7 @@ export const class2JSON = (clss: any, ignore?: string[]): any => {
         case "string":
             return clss;
         case "object":
-            const result = {};
+            const result: Record<string, any> = {};
             const keys = Object.keys(clss);
             for (const key of keys) {
                 if (!ignore?.includes(key))

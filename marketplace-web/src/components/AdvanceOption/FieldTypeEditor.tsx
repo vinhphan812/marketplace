@@ -13,7 +13,9 @@ export const SelectOptionFieldEditor: FC<{data: AdvanceField}> = observer(({ dat
 
     const onEnter = (event: KeyboardEvent<HTMLDivElement>) => {
         if (13 == event.keyCode) {
-            const value = event.target['value'].trim();
+            const target = event.target;
+            if (!(target instanceof HTMLInputElement)) return;
+            const value = target.value.trim();
             const setterValue = Array.from(new Set([...data.option.Enum, value].map((e) => e.trim())));
 
             if (data.option.Enum.length + 1 != setterValue.length) {
@@ -22,8 +24,8 @@ export const SelectOptionFieldEditor: FC<{data: AdvanceField}> = observer(({ dat
 
             setEnum(setterValue)
             data.option.set_enum(setterValue);
-            event.target['blur']();
-            event.target['focus']();
+            target.blur();
+            target.focus();
         }
     }
 
@@ -42,7 +44,7 @@ export const SelectOptionFieldEditor: FC<{data: AdvanceField}> = observer(({ dat
 
 export const TextOptionFieldEditor: FC<{data: AdvanceField}> = observer(({ data }) => {
     const handleChange = (event: SelectChangeEvent) => {
-        data.option.set_textType(TextType[event.target.value as string]);
+        data.option.set_textType(TextType[event.target.value as keyof typeof TextType]);
     };
     return <>
         <FormControl fullWidth>
@@ -54,8 +56,15 @@ export const TextOptionFieldEditor: FC<{data: AdvanceField}> = observer(({ data 
                 label={TRANSLATE_TERMS.TEXT_TYPE_LABEL}
                 onChange={handleChange}
             >
-                {Object.keys(TextType)
-                    .map(e => <MenuItem key={e} value={e}>{TRANSLATE_TERMS[e] || e}</MenuItem>)}
+                {Object.keys(TextType).map((e) => {
+                    const translation =
+                        TRANSLATE_TERMS[e as keyof typeof TRANSLATE_TERMS];
+                    return (
+                        <MenuItem key={e} value={e}>
+                            {typeof translation === "string" ? translation : e}
+                        </MenuItem>
+                    );
+                })}
             </Select>
 
         </FormControl>

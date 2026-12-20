@@ -81,8 +81,8 @@ export const NotificationPage: FC = observer(({}) => {
                             <ListItemIcon>
                                 {getIconByType(e)}
                             </ListItemIcon>
-                            <ListItemText>{TRANSLATE_TERMS[e.toUpperCase()] || e}</ListItemText>
-                            <Typography variant="body2" color="primary">{sNotificationWeb.types[e] || 0}</Typography>
+                            <ListItemText>{(TRANSLATE_TERMS as unknown as Record<string, string>)[e.toUpperCase()] || e}</ListItemText>
+                            <Typography variant="body2" color="primary">{(sNotificationWeb.types as Record<string, number>)[e] || 0}</Typography>
                         </MenuItem>))}
                     </MenuList>
                     <Divider />

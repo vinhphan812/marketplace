@@ -67,7 +67,7 @@ export class NotificationWeb {
     }
 
     static async getTotalByType() {
-        const [err, data] = await FetchAPI<object>(Method.GET, "/notification/total-by-type");
+        const [err, data] = await FetchAPI<Record<string, number>>(Method.GET, "/notification/total-by-type");
 
         return [err, data] as const;
     }

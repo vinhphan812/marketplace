@@ -19,7 +19,7 @@ export class MyPostStore {
 
         this.set_isLoading(true);
 
-        const filter = {};
+        const filter: Record<string, unknown> = {};
 
         if (this.filterStatus) {
             filter["status"] = this.filterStatus;
