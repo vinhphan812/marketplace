@@ -27,8 +27,9 @@ class RouteConfig {
 		this.middlewares = data?.middlewares || [];
 		this.projection = data?.projection || {};
 		/**
-		 * Handle after get data, list data, create, update, delete.
+		 * Handle before and after the CRUD operation.
 		 */
+		this.beforeHandle = data.beforeHandle || (async () => {});
 		this.afterHandle = data.afterHandle || (({ data, event, req, res, body }) => {
 		});
 	}
@@ -301,7 +302,7 @@ class RestfulApiHandle {
 	}
 
 	createHandle() {
-		const { middlewares, afterHandle } = this.routeConfig.create;
+		const { middlewares, afterHandle, beforeHandle } = this.routeConfig.create;
 		const { message } = this.routeConfig;
 
 		const validate = async (req, res, next) => {
@@ -337,16 +338,20 @@ class RestfulApiHandle {
 		};
 		const createHandle = async (req, res, next) => {
 			const { body } = res.locals;
+			try {
+				await beforeHandle({ data: undefined, body, event: "create", req, res });
+				let data = await this.model.create(body);
+				/**
+				 * AfterEvent Applied
+				 */
+				data = await afterHandle({ data, body, event: "create", req, res }) || data;
 
-			let data = await this.model.create(body);
-			/**
-			 * AfterEvent Applied
-			 */
-			data = await afterHandle({ data, body, event: "create", req, res }) || data;
-
-			res.json(this.response.success({
-				data: { data, message: message.create_success }
-			}));
+				res.json(this.response.success({
+					data: { data, message: message.create_success }
+				}));
+			} catch (error) {
+				res.json(this.response.fail({ message: error.message }));
+			}
 		};
 
 		return this.applyHandle([...middlewares, validate, createHandle]);

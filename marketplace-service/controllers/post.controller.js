@@ -19,6 +19,10 @@ module.exports = {
 				throw new Error("POST_DENIED_REQUIRED_REASON");
 			}
 
+			if (!isApproved && post.creditsCharged > 0) {
+				await adjustCredits({ userId: post.createdBy, amount: post.creditsCharged, reason: "Rejected listing refund", actorId: res.locals.user?.id });
+				post.creditsCharged = 0;
+			}
 			post.status = isApproved ? "APPROVED" : "DENIED";
 
 			if (isApproved) {

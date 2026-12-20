@@ -2,6 +2,7 @@ import { Account, Categories, CategoryEditor, Home, Login, MyPost, NewAccount, N
 import React from "react";
 import { UserRole } from "src/models";
 import { SearchPage } from "src/pages/Home/SearchPage";
+import { AdminListingCredits, CreditWallet } from "src/pages/Credits";
 
 export interface RouteModel {
     path: string,
@@ -43,7 +44,13 @@ const routersAdmin: RouteModel[] = [
         component: <CategoryEditor />,
         role: UserRole.ADMIN,
         name: "Chỉnh sửa danh mục"
-    }, {
+    },    {
+        path: "/listing-credits",
+        component: <AdminListingCredits />,
+        role: UserRole.ADMIN,
+        name: "Listing credit settings"
+    },
+    {
         path: "/post-manager",
         component: <PostManager />,
         role: UserRole.SENSOR,
@@ -56,6 +63,7 @@ const routers: RouteModel[] = [
     { path: "/", component: <Home />, name: "Trang chủ" },
     { path: "/login", component: <Login />, name: "Đăng nhập" },
     { path: "/vouchers", component: <Voucher />, isPrivate: true, name: "Vourcher" },
+    { path: "/credits", component: <CreditWallet />, name: "Credit wallet", isPrivate: true },
     { path: "/orders", component: <Order />, isPrivate: true, name: "Danh sách đơn hàng" },
     { path: "/partnership", component: <Register />, name: "" },
     { path: "/profile/:mode", component: <Profile />, isPrivate: true, name: ":mode thông tin người dùng" },
