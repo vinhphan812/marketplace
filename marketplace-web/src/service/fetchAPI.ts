@@ -18,6 +18,18 @@ export function setAuthorizationToken(token: string) {
     }
 }
 
+export function getUploadUrl() {
+    return UPLOAD_URL;
+}
+
+export function getUploadHeaders() {
+    const { Authorization } = headers;
+    return {
+        Accept: "application/json",
+        ...(Authorization ? { Authorization } : {}),
+    };
+}
+
 export const UPLOAD_URL = HOST + "/api/storages"
 
 export enum Method {

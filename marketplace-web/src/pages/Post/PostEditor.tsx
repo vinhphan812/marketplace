@@ -24,7 +24,7 @@ import {
 	FileItem,
 	ValidateFileResponse,
 } from "@dropzone-ui/react";
-import { headers, UPLOAD_URL } from "src/service/fetchAPI";
+import { getUploadHeaders, getUploadUrl } from "src/service/fetchAPI";
 
 import "react-quill/dist/quill.snow.css";
 import ReactQuill from "react-quill";
@@ -363,13 +363,10 @@ export const PostEditor: FC = observer(({}) => {
 										preparingTime: 100,
 										uploadingMessage:
 											"Đang tải hình ảnh lên",
-										url: UPLOAD_URL,
+										url: getUploadUrl(),
 										uploadLabel: "attachment",
 										autoUpload: true,
-										headers: {
-											Authorization:
-												headers.Authorization,
-										},
+										headers: getUploadHeaders(),
 									}}
 								>
 									{sNewPost.file.map((f) => (
