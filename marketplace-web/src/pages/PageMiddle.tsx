@@ -7,11 +7,9 @@ const paramsText = {
         view: "Xem",
         edit: "Chỉnh sửa",
     },
-    get: function (key: string, value: string) {
-        if (this[key] && this[key][value]) {
-            return this[key][value];
-        }
-        return (value ? value : "");
+    get: function (key: string, value: string): string {
+        const modeValue = this.mode[key as keyof typeof this.mode];
+        return modeValue || value || "";
     }
 }
 /**

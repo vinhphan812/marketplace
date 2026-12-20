@@ -18,7 +18,7 @@ import { MESSAGE_TERMS, theme, TRANSLATE_TERMS } from "src/utils";
 import { NotFoundPost } from "src/components/Post/NotFoundPost";
 import ImageGallery from "react-image-gallery";
 
-import "/node_modules/react-image-gallery/styles/scss/image-gallery.scss";
+import "react-image-gallery/styles/scss/image-gallery.scss";
 import { SellerInfo } from "src/components/user/SellerInfo";
 import { PostInfo } from "src/components/Post/PostInfo";
 import { DescriptionPost } from "src/components/Post/DescriptionPost";

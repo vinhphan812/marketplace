@@ -50,7 +50,7 @@ export class CategoryStore {
         const result: TreeViewData = this.treeViewData;
         result.children = [];
 
-        const nodeMapped = {};
+        const nodeMapped: Record<string, TreeViewData> = {};
 
         const treeList = this.categories.map(e => {
             const node = new TreeViewData(e);

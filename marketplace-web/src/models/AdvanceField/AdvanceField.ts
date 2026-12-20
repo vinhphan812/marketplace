@@ -30,7 +30,9 @@ export class AdvanceField {
             // this._id = _id;
             this.fieldName = fieldName;
             this.labelName = labelName;
-            this.fieldType = FieldType[fieldType];
+            this.fieldType = Object.prototype.hasOwnProperty.call(FieldType, fieldType)
+                ? FieldType[fieldType as keyof typeof FieldType]
+                : FieldType.TEXT;
             this.style = new StyleField(style);
         }
 

@@ -2,9 +2,9 @@ import { FC, useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { Grid, Paper, Typography } from "@mui/material";
 import { TRANSLATE_TERMS } from "src/utils";
-import { AdvanceInfoValue, Post } from "src/models";
+import { AdvanceField, AdvanceInfoValue, Post } from "src/models";
 
-const AdvanceItemPost: FC<{values: AdvanceInfoValue, item: string, fields: object}> = observer(({ values, item, fields }) => {
+const AdvanceItemPost: FC<{values: AdvanceInfoValue, item: string, fields: Record<string, AdvanceField>}> = observer(({ values, item, fields }) => {
     return <Grid item xs={6} sx={{ mb: 2 }}>
         <Typography variant={"body2"} component={"span"} fontWeight={700}>{fields[item].labelName}</Typography>
         <Typography variant={"body2"} component={"span"} fontWeight={700}>: </Typography>
@@ -14,10 +14,10 @@ const AdvanceItemPost: FC<{values: AdvanceInfoValue, item: string, fields: objec
 });
 
 export const AdvanceInfoPost: FC<{post: Post}> = observer(({ post }) => {
-    const [fields, setFields] = useState<object>({})
+    const [fields, setFields] = useState<Record<string, AdvanceField>>({})
 
     useEffect(() => {
-        const result = {};
+        const result: Record<string, AdvanceField> = {};
         for (const option of post.category.advancedSchemaInfo) {
             for (const field of option.fields) {
                 result[field.fieldName] = field;

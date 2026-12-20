@@ -6,7 +6,7 @@ import { DialogType, useStore } from "src/stores";
 export const ConfirmDialog: FC<{}> = observer(({}) => {
     const { sDialog } = useStore();
 
-    useEffect(() => {}, [sDialog.controller[DialogType.confirm].isOpen]);
+    useEffect(() => {}, [sDialog.getIsOpenByName(DialogType.confirm)]);
 
     return <Dialog
         open={sDialog.getIsOpenByName(DialogType.confirm)}

@@ -6,8 +6,18 @@ export enum DialogType {
     confirm = "confirm",
 }
 
+interface DialogController {
+    isOpen: boolean;
+    questionText: string;
+    descriptionText: string;
+    agreeButtonText: string;
+    disagreeButtonText: string;
+    confirmHandle: Function;
+    [key: string]: unknown;
+}
+
 export class DialogStore {
-    confirmDialogBase: Object = {
+    confirmDialogBase: DialogController = {
         isOpen: false,
         questionText: "",
         descriptionText: "",
@@ -17,8 +27,8 @@ export class DialogStore {
     }
 
     @observable
-    controller: Object = {
-        confirm: {
+    controller: Record<DialogType, DialogController> = {
+        [DialogType.confirm]: {
             isOpen: false,
             questionText: "",
             descriptionText: "",
@@ -54,7 +64,7 @@ export class DialogStore {
     }
 
     @action
-    openDialog(name: DialogType, question: string, description: string, confirmHandle: Function, options?: Object) {
+    openDialog(name: DialogType, question: string, description: string, confirmHandle: Function, options?: Record<string, unknown>) {
         const current = this.controller[name];
         if (!current) {
             enqueueSnackbar(MESSAGE_TERMS.NO_DIALOG_EXISTED, { variant: "error" });

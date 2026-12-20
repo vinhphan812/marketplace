@@ -24,7 +24,15 @@ export const StyleField: FC<{data: AdvanceField}> = observer(({ data }) => {
             label={TRANSLATE_TERMS.COLUMN_LABEL_TEXT}
             onChange={selectRequiredFieldNameChange}
         >
-            {cols.map(e => <MenuItem key={e} value={`${EColumn[e]}`}>{TRANSLATE_TERMS[e] || e}</MenuItem>)}
+            {cols.map((e) => {
+                const column = EColumn[e as keyof typeof EColumn];
+                const translation = TRANSLATE_TERMS[e as keyof typeof TRANSLATE_TERMS];
+                return (
+                    <MenuItem key={e} value={`${column}`}>
+                        {typeof translation === "string" ? translation : e}
+                    </MenuItem>
+                );
+            })}
             <MenuItem value={""} selected>{TRANSLATE_TERMS.REFERENCE_NONE_TEXT}</MenuItem>
         </Select>
     </FormControl>

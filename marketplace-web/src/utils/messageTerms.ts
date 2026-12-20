@@ -1,16 +1,12 @@
 const { APP_NAME } = process.env;
 
-function mappedMessage(message: string, mapped?: object) {
+function mappedMessage(message: string, mapped?: Record<string, unknown>) {
     if (!mapped) return message;
 
-    // @ts-ignore
-    let matches = [...message.matchAll(/(?<={)(.*?)(?=})/g)];
-
-    for (let i of matches) {
-        const value = mapped[i[0]];
-        message = message.replace(`{${i[0]}}`, value != undefined || value != null ? value : "");
-    }
-    return message;
+    return message.replace(/\{(.*?)\}/g, (_placeholder, key: string) => {
+        const value = mapped[key];
+        return value != null ? String(value) : "";
+    });
 }
 
 export const MESSAGE_TERMS = {
@@ -84,7 +80,7 @@ export const MESSAGE_TERMS = {
     IMAGE_LESS: "Cần phải ít nhất <b>{min}</b> hình cho tin đăng thuộc doanh mục <b>{categoryName}</b>!",
     SHOW_PHONE_REQUIRE_LOGGED: "Bạn cần phải đăng nhập để xem số điện thoại người bán!",
 
-    get: function (err: string | unknown, arg?: object) {
+    get: function (err: string | unknown, arg?: Record<string, unknown>): string {
         let message: string = "";
         if (err instanceof Error) {
             message = err.message
@@ -93,7 +89,9 @@ export const MESSAGE_TERMS = {
         } else {
             console.warn(err);
         }
-        return this[message] ? mappedMessage(this[message], arg) : message;
+        const terms = this as unknown as Record<string, unknown>;
+        const term = terms[message];
+        return typeof term === "string" ? mappedMessage(term, arg) : message;
     }
 };
 
@@ -240,7 +238,11 @@ export const TRANSLATE_TERMS = {
 
 
     ADD_CATEGORY_PREFIX: (name: string) => `Thêm vào "${name}"`,
-    get: function (message: string, arg?: object) {
-        return this[message] ? mappedMessage(this[message], arg) : message;
+    get: function (message: string, arg?: Record<string, unknown>): string {
+        const terms = this as unknown as Record<string, unknown>;
+        const term = terms[message];
+        if (typeof term === "string") return mappedMessage(term, arg);
+        if (typeof term === "function") return String(term(...Object.values(arg || {})));
+        return message;
     }
 }

@@ -1,11 +1,9 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-
 import "@testing-library/jest-dom/extend-expect";
 import { App } from "./App";
 
-test("renders learn react link", () => {
+test("renders the marketplace home page", () => {
 	render(<App />);
-	const linkElement = screen.getByText(/learn react/i);
-	// expect(linkElement).toBeInTheDocument();
+
+	expect(screen.getByRole("textbox", { name: /tìm kiếm sản phẩm/i })).toBeInTheDocument();
 });

@@ -65,7 +65,7 @@ export class PostManagerStore {
     @action
     async load() {
         this.set_isLoading(true);
-        const filter = {};
+        const filter: Record<string, unknown> = {};
         if (this.filterStatus) {
             filter["status"] = this.filterStatus;
         }

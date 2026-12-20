@@ -10,11 +10,12 @@ export const ReferenceItem: FC<{reference: Reference}> = observer(({ reference }
 
     const onEnter = (event: KeyboardEvent<HTMLDivElement>) => {
         if (13 == event.keyCode) {
-
-            Enum.push(event.target['value'].trim());
+            const target = event.target;
+            if (!(target instanceof HTMLInputElement)) return;
+            Enum.push(target.value.trim());
             reference.option = Enum;
-            event.target['blur']();
-            event.target['focus']();
+            target.blur();
+            target.focus();
         }
     }
 

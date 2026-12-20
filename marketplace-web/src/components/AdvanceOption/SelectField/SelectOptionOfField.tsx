@@ -4,7 +4,7 @@ import { FC, useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 
 export const SelectOptionOfField: FC<{fieldName: string, options: string[], fields: AdvanceField[], setSelectOption: (v: string[]) => void, selectedOption: string[]}> = observer(({ fieldName, fields, options, setSelectOption, selectedOption }) => {
-    const [mapOptions, setMapOptions] = useState({});
+    const [mapOptions, setMapOptions] = useState<Record<string, boolean>>({});
 
     useEffect(() => {
         setMapOptions(selectedOption.reduce((r, e) => ({ ...r, [e]: true }), {}));
