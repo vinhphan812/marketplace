@@ -1,4 +1,16 @@
 const { Router } = require("express");
+const { USER, LISTING_PRICING, CREDIT_LEDGER } = require("../models");
+const creditsSelfRoute = Router();
+creditsSelfRoute.get("/credits/pricing", async (req, res) => {
+	const pricing = await LISTING_PRICING.findOne() || { daily: 1, topDaily: 2 };
+	res.json({ success: true, data: { ...pricing.toObject?.() || pricing, paymentEnabled: false } });
+});
+creditsSelfRoute.get("/credits/wallet", async (req, res) => {
+	const userId = res.locals.user.id;
+	const user = await USER.findById(userId, { credits: 1 });
+	const history = await CREDIT_LEDGER.find({ user: userId }).sort({ created_at: -1 }).limit(100);
+	res.json({ success: true, data: { credits: user?.credits || 0, history } });
+});
 
 const userRoute = require("./user.route");
 const publicRoute = require("./public.route");
@@ -27,6 +39,7 @@ router.use("/posts", postRoute);
 router.use("/users", userRoute);
 router.use("/storages", storagesRoute);
 router.use("/notification", notificationRoute);
+router.use(creditsSelfRoute);
 
 createRoute(CATEGORY, {
 	router,

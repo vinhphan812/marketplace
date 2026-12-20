@@ -12,7 +12,6 @@ const { decentralization } = require("../middlewares/decentralization.middleware
 const { renameSync, mkdirSync } = require("fs");
 const { join, dirname } = require("path");
 const { LISTING_PRICING } = require("../models/listing-credit.model");
-const { calculateCharge } = require("../modules/listingCredits");
 
 
 createRoute(POST, {
@@ -22,16 +21,21 @@ createRoute(POST, {
 		create: {
 			middlewares: [ctrler.middleCreatePost], beforeHandle: async ({ body, res }) => {
 				const pricing = await LISTING_PRICING.findOne() || { daily: 1, topDaily: 2 };
-				const days = Number(body.days || 1);
-				const charge = calculateCharge(days, body.isTop === true, pricing);
+				const rawDays = body.days === undefined ? 30 : body.days;
+				const days = Number(rawDays);
+				const topDays = Number(body.topDays === undefined ? 0 : body.topDays);
+				if (!Number.isSafeInteger(days) || days < 1 || days > 365 || !Number.isSafeInteger(topDays) || topDays < 0 || topDays > days) throw new Error("LISTING_DURATION_INVALID");
+				const charge = days * pricing.daily + topDays * pricing.topDaily;
+				body.days = days;
+				body.topDays = topDays;
+				body.creditsCharged = charge;
+				body.creditsTop = topDays > 0;
 				const session = await require("mongoose").startSession();
 				try {
 					await session.withTransaction(async () => {
 						const user = await require("../models").USER.updateOne({ _id: res.locals.user.id, credits: { $gte: charge } }, { $inc: { credits: -charge } }, { session });
 						if (user.modifiedCount !== 1) throw new Error("INSUFFICIENT_CREDITS");
-						body.creditsCharged = charge;
-						body.creditsTop = body.isTop === true;
-						await require("../models").CREDIT_LEDGER.create([{ user: res.locals.user.id, amount: -charge, type: "LISTING_CHARGE", reason: "Listing creation", actor: res.locals.user.id }], { session });
+					await require("../models").CREDIT_LEDGER.create([{ user: res.locals.user.id, amount: -charge, type: "LISTING_CHARGE", reason: "Listing creation", actor: res.locals.user.id }], { session });
 					});
 				} finally { await session.endSession(); }
 			},
@@ -64,14 +68,25 @@ createRoute(POST, {
 				const contentOnly = Object.keys(body).every(key => contentKeys.includes(key) || key === "_id");
 				if (contentOnly) return;
 				const pricing = await LISTING_PRICING.findOne() || { daily: 1, topDaily: 2 };
-				const desired = calculateCharge(Number(body.days || 1), body.isTop === true, pricing);
+				const days = Number(body.days === undefined ? post.days || 30 : body.days);
+				const topDays = Number(body.topDays === undefined ? post.topDays || 0 : body.topDays);
+				if (!Number.isSafeInteger(days) || days < 1 || days > 365 || !Number.isSafeInteger(topDays) || topDays < 0 || topDays > days) throw new Error("LISTING_DURATION_INVALID");
+				const desired = days * pricing.daily + topDays * pricing.topDaily;
 				const delta = Math.max(0, desired - post.creditsCharged);
 				if (delta) {
-					const result = await require("../models").USER.updateOne({ _id: res.locals.user.id, credits: { $gte: delta } }, { $inc: { credits: -delta } });
-					if (result.modifiedCount !== 1) throw new Error("INSUFFICIENT_CREDITS");
-					await require("../models").CREDIT_LEDGER.create({ user: res.locals.user.id, amount: -delta, type: "LISTING_CHARGE", reason: "Listing extension", actor: res.locals.user.id, post: post.id });
-					body.creditsCharged = desired;
+					const session = await require("mongoose").startSession();
+					try {
+						await session.withTransaction(async () => {
+							const result = await USER.updateOne({ _id: post.createdBy, credits: { $gte: delta } }, { $inc: { credits: -delta } }, { session });
+							if (result.modifiedCount !== 1) throw new Error("INSUFFICIENT_CREDITS");
+							await CREDIT_LEDGER.create([{ user: post.createdBy, amount: -delta, type: "LISTING_CHARGE", reason: "Listing extension", actor: res.locals.user.id, post: post.id }], { session });
+						});
+					} finally { await session.endSession(); }
 				}
+				body.days = days;
+				body.topDays = topDays;
+				body.creditsCharged = desired;
+				body.creditsTop = topDays > 0;
 			},
 			afterHandle: async ({ data, event, req, body, res }) => {
 				const { user } = res.locals;

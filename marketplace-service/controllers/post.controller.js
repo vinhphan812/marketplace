@@ -1,4 +1,4 @@
-const { POST, ATTACHMENT, FAVORITE, select } = require("../models/");
+const { POST, FAVORITE, ATTACHMENT, USER, CREDIT_LEDGER, select } = require("../models/");
 const NotificationFactory = require("../modules/notification");
 const { ROLE } = require("../utils/role.enum");
 const { getPopulate } = require("../core/mongoAdvanceSearch");
@@ -20,19 +20,20 @@ module.exports = {
 			}
 
 			if (!isApproved && post.creditsCharged > 0) {
-				await adjustCredits({ userId: post.createdBy, amount: post.creditsCharged, reason: "Rejected listing refund", actorId: res.locals.user?.id });
+				const refund = post.creditsCharged;
+			const result = await POST.updateOne({ _id, status: "PENDING", creditsCharged: { $gt: 0 } }, { $set: { status: "DENIED", reason, creditsCharged: 0, creditsTop: false } });
+				if (result.modifiedCount !== 1) throw new Error("POST_REVIEW_CONFLICT");
+				await USER.updateOne({ _id: post.createdBy }, { $inc: { credits: refund } });
+				await CREDIT_LEDGER.create({ user: post.createdBy, amount: refund, type: "LISTING_REFUND", reason: "Rejected listing refund", actor: res.locals.user?.id, post: post.id });
+				post.status = "DENIED";
+				post.reason = reason;
 				post.creditsCharged = 0;
-			}
-			post.status = isApproved ? "APPROVED" : "DENIED";
-
-			if (isApproved) {
-				post.approvedDate = new Date();
 			} else {
-				post.reason = reason || "";
+				post.status = isApproved ? "APPROVED" : "DENIED";
+				if (isApproved) post.approvedDate = new Date();
+				else post.reason = reason || "";
+				await post.save();
 			}
-
-
-			post.save();
 
 			NotificationFactory[isApproved ? "approvedNotify" : "deniedNotify"](post.createdBy.toString(), post, reason);
 

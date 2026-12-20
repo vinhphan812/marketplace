@@ -81,6 +81,8 @@ export const PostEditor: FC = observer(({}) => {
 		if (!isDone) return;
 		sNewPost.init(id).then(() => {
 			setSyntheticFiles(sNewPost.file);
+			setDurationDays(sNewPost.post.days || 30);
+			setTopDays(sNewPost.post.topDays || 0);
 		});
 
 		setSyntheticFiles([]);
@@ -201,6 +203,8 @@ export const PostEditor: FC = observer(({}) => {
 	};
 
 	const submitHandle = () => {
+		sNewPost.post.days = durationDays;
+		sNewPost.post.topDays = topDays;
 		const arg = {
 			...sNewPost.post.category.imageInfo,
 			...sNewPost.post.category.basicInfo,

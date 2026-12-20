@@ -107,6 +107,8 @@ const postSchema = new Schema(
 		},
 		is_delete: { type: Boolean, default: false },
 		reason: { type: String, default: "" },
+		days: { type: Number, default: 30, min: 1, max: 365 },
+		topDays: { type: Number, default: 0, min: 0, max: 365 },
 		creditsCharged: { type: Number, default: 0 },
 		creditsTop: { type: Boolean, default: false },
 		approvedDate: { type: Date }

@@ -49,6 +49,10 @@ export class Post {
     reason: string;
     @observable
     approvedDate: Date;
+    @observable
+    days: number;
+    @observable
+    topDays: number;
 
     constructor(data?: any) {
         this._id = "";
@@ -67,6 +71,8 @@ export class Post {
         this.favorite = false;
         this.reason = "";
         this.approvedDate = new Date();
+        this.days = 30;
+        this.topDays = 0;
 
         if (data) {
             const { _id, title, description, createdBy, created_at, expires, view, status, images, category, advanceInfo, price, address, favorite, reason, approvedDate } = data;
@@ -86,6 +92,8 @@ export class Post {
             this.favorite = favorite;
             this.reason = reason;
             this.approvedDate = new Date(approvedDate);
+            this.days = data.days || 30;
+            this.topDays = data.topDays || 0;
         }
         makeObservable(this);
     }

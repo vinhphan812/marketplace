@@ -358,7 +358,7 @@ class RestfulApiHandle {
 	}
 
 	updateHandle() {
-		const { middlewares, afterHandle } = this.routeConfig.update;
+		const { middlewares, afterHandle, beforeHandle } = this.routeConfig.update;
 		const { message } = this.routeConfig;
 		const validate = async (req, res, next) => {
 			try {
@@ -394,6 +394,11 @@ class RestfulApiHandle {
 		const updateHandle = async (req, res, next) => {
 			const { body } = res.locals;
 			const { id } = req.params;
+			try {
+				await beforeHandle({ data: undefined, body, event: "update", req, res });
+			} catch (error) {
+				return res.json(this.response.fail({ message: error.message }));
+			}
 
 			let data = await this.model.updateOne({ _id: id }, { $set: body });
 
