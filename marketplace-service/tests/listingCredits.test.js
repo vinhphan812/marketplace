@@ -11,3 +11,10 @@ test("rejects invalid durations and rates", () => {
 	assert.throws(() => calculateCharge(0, false), /DAYS_INVALID/);
 	assert.throws(() => calculateCharge(1, false, { daily: -1, topDaily: 2 }), /DAILY_RATE_INVALID/);
 });
+
+test("ledger schema permits refund enum and rejects legacy invalid listing refund", () => {
+	const { CREDIT_LEDGER } = require("../models/listing-credit.model");
+	const type = CREDIT_LEDGER.schema.path("type");
+	assert.ok(type.enumValues.includes("REFUND"));
+	assert.ok(!type.enumValues.includes("LISTING_REFUND"));
+});

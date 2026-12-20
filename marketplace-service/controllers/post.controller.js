@@ -21,10 +21,15 @@ module.exports = {
 
 			if (!isApproved && post.creditsCharged > 0) {
 				const refund = post.creditsCharged;
-			const result = await POST.updateOne({ _id, status: "PENDING", creditsCharged: { $gt: 0 } }, { $set: { status: "DENIED", reason, creditsCharged: 0, creditsTop: false } });
-				if (result.modifiedCount !== 1) throw new Error("POST_REVIEW_CONFLICT");
-				await USER.updateOne({ _id: post.createdBy }, { $inc: { credits: refund } });
-				await CREDIT_LEDGER.create({ user: post.createdBy, amount: refund, type: "LISTING_REFUND", reason: "Rejected listing refund", actor: res.locals.user?.id, post: post.id });
+				const session = await require("mongoose").startSession();
+				try {
+					await session.withTransaction(async () => {
+						const result = await POST.updateOne({ _id, status: "PENDING", creditsCharged: { $gt: 0 } }, { $set: { status: "DENIED", reason, creditsCharged: 0, creditsTop: false } }, { session });
+						if (result.modifiedCount !== 1) throw new Error("POST_REVIEW_CONFLICT");
+						await USER.updateOne({ _id: post.createdBy }, { $inc: { credits: refund } }, { session });
+						await CREDIT_LEDGER.create([{ user: post.createdBy, amount: refund, type: "REFUND", reason: "Rejected listing refund", actor: res.locals.user?.id, post: post.id }], { session });
+					});
+				} finally { await session.endSession(); }
 				post.status = "DENIED";
 				post.reason = reason;
 				post.creditsCharged = 0;

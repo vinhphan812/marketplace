@@ -339,8 +339,16 @@ class RestfulApiHandle {
 		const createHandle = async (req, res, next) => {
 			const { body } = res.locals;
 			try {
-				await beforeHandle({ data: undefined, body, event: "create", req, res });
-				let data = await this.model.create(body);
+				const context = await beforeHandle({ data: undefined, body, event: "create", req, res });
+				const save = async session => this.model.create(body, session ? { session } : undefined);
+				let data;
+				if (context?.ownedSession) {
+					try {
+						data = await context.session.withTransaction(() => save(context.session));
+					} finally { await context.session.endSession(); }
+				} else {
+					data = context?.run ? await context.run(save) : await save(context?.session);
+				}
 				/**
 				 * AfterEvent Applied
 				 */
@@ -394,13 +402,22 @@ class RestfulApiHandle {
 		const updateHandle = async (req, res, next) => {
 			const { body } = res.locals;
 			const { id } = req.params;
+			let context;
 			try {
-				await beforeHandle({ data: undefined, body, event: "update", req, res });
+				context = await beforeHandle({ data: undefined, body, event: "update", req, res });
 			} catch (error) {
 				return res.json(this.response.fail({ message: error.message }));
 			}
 
-			let data = await this.model.updateOne({ _id: id }, { $set: body });
+			const save = async session => this.model.updateOne({ _id: id }, { $set: body }, session ? { session } : undefined);
+			let data;
+			if (context?.ownedSession) {
+				try {
+					data = await context.session.withTransaction(() => save(context.session));
+				} finally { await context.session.endSession(); }
+			} else {
+				data = context?.run ? await context.run(save) : await save(context?.session);
+			}
 
 			/**
 			 * AfterEvent Applied
