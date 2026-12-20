@@ -6,6 +6,7 @@ const ATTACHMENT = require("./attachment.model");
 const CATEGORY = require("./category.model");
 const FAVORITE = require("./favorite.model");
 const { select } = require("./select");
+const { LISTING_PRICING, CREDIT_LEDGER } = require("./listing-credit.model");
 
 module.exports = {
 	USER,
@@ -14,5 +15,8 @@ module.exports = {
 	NOTIFICATION,
 	ATTACHMENT,
 	CATEGORY,
-	FAVORITE, select
+	FAVORITE,
+	LISTING_PRICING,
+	CREDIT_LEDGER,
+	select
 };

@@ -11,6 +11,7 @@ import {
 	FormHelperText,
 	Grid,
 	InputLabel,
+	TextField,
 	OutlinedInput,
 	Paper,
 	Typography,
@@ -35,6 +36,8 @@ import { RenderSchemaOption } from "src/components/Post/RenderSchemaOption";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { AddressSelect } from "src/components/AddressSelect";
 import { LabelRequired } from "src/components/Post/RequiredTextField";
+import { ListingCreditService } from "src/service/listingCredits";
+import { ListingRates } from "src/models/listingCredits";
 import { currency2Number, toCurrency } from "src/utils/currency";
 
 const PREFIX = "PostEditor-";
@@ -64,12 +67,22 @@ export const PostEditor: FC = observer(({}) => {
 	const { id } = useParams();
 
 	const [syntheticFiles, setSyntheticFiles] = useState<ExtFile[]>([]);
+	const [rates, setRates] = useState<ListingRates>({ daily: 1, topDaily: 2 });
+	const [durationDays, setDurationDays] = useState(30);
+	const [topDays, setTopDays] = useState(0);
 	const navigator = useNavigate();
+
+	useEffect(() => {
+		ListingCreditService.rates().then(([err, data]) => { if (!err && data) setRates(data); });
+	}, []);
+	useEffect(() => { if (topDays > durationDays) setTopDays(durationDays); }, [durationDays, topDays]);
 
 	useEffect(() => {
 		if (!isDone) return;
 		sNewPost.init(id).then(() => {
 			setSyntheticFiles(sNewPost.file);
+			setDurationDays(sNewPost.post.days || 30);
+			setTopDays(sNewPost.post.topDays || 0);
 		});
 
 		setSyntheticFiles([]);
@@ -190,6 +203,8 @@ export const PostEditor: FC = observer(({}) => {
 	};
 
 	const submitHandle = () => {
+		sNewPost.post.days = durationDays;
+		sNewPost.post.topDays = topDays;
 		const arg = {
 			...sNewPost.post.category.imageInfo,
 			...sNewPost.post.category.basicInfo,
@@ -252,8 +267,10 @@ export const PostEditor: FC = observer(({}) => {
 	};
 
 	const changePricePost = (event: ChangeEvent<HTMLInputElement>) => {
-		sNewPost.post.set_price(currency2Number(event.target.value));
+		sNewPost.post.set_price(Number(event.target.value.replace(/[^0-9]/g, "")));
 	};
+
+	const listingCost = ListingCreditService.estimate(durationDays, topDays, rates);
 
 	return (
 		<BasicLayout>
@@ -400,6 +417,15 @@ export const PostEditor: FC = observer(({}) => {
 
 								{sNewPost.post.category._id && (
 									<>
+										<Grid item xs={12} sx={{ mb: 2 }}>
+											<Typography variant="h6">Listing duration and placement</Typography>
+											<Grid container spacing={2}>
+												<Grid item xs={12} sm={6}><TextField fullWidth label="Listing duration (days)" type="number" inputProps={{ min: 1, max: 365, step: 1 }} value={durationDays} onChange={e => setDurationDays(Math.min(365, Math.max(1, Number(e.target.value) || 1)))} disabled={!!id}/></Grid>
+												<Grid item xs={12} sm={6}><TextField fullWidth label="TOP days" type="number" inputProps={{ min: 0, max: durationDays, step: 1 }} value={topDays} onChange={e => setTopDays(Math.min(durationDays, Math.max(0, Number(e.target.value) || 0)))} disabled={!!id}/></Grid>
+											</Grid>
+											<Typography sx={{ mt: 1 }} aria-live="polite">Estimated cost: {listingCost} credits ({durationDays} × {rates.daily} + {topDays} × {rates.topDaily})</Typography>
+											<Typography variant="body2" color="text.secondary">Day/night time windows have no extra charge. Duration and TOP selection apply to new listings.</Typography>
+										</Grid>
 										<Grid
 											item
 											xs={12}

@@ -30,7 +30,8 @@ const userSchema = new Schema(
 			type: Date,
 			default: new Date()
 		},
-		is_delete: { type: Boolean, default: false }
+		is_delete: { type: Boolean, default: false },
+		credits: { type: Number, default: 0, min: 0 }
 	},
 	SCHEMA_OPTION
 );
