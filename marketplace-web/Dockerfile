@@ -1,4 +1,6 @@
 FROM node:20-alpine AS build
+ARG REACT_APP_API=http://localhost:30001
+ENV REACT_APP_API=${REACT_APP_API}
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
 RUN corepack enable && pnpm install --frozen-lockfile --ignore-scripts
