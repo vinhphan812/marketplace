@@ -62,7 +62,7 @@ const routersAdmin: RouteModel[] = [
 const routers: RouteModel[] = [
     { path: "/", component: <Home />, name: "Trang chủ" },
     { path: "/login", component: <Login />, name: "Đăng nhập" },
-    { path: "/vouchers", component: <Voucher />, isPrivate: true, name: "Vourcher" },
+    { path: "/vouchers", component: <Voucher />, isPrivate: true, name: "Vouchers" },
     { path: "/credits", component: <CreditWallet />, name: "Credit wallet", isPrivate: true },
     { path: "/orders", component: <Order />, isPrivate: true, name: "Danh sách đơn hàng" },
     { path: "/partnership", component: <Register />, name: "" },
