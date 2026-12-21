@@ -14,6 +14,7 @@ import { MenuList } from "@mui/material";
 import { observer } from "mobx-react";
 import { DropdownSetting } from "src/components/Settings";
 import { MESSAGE_TERMS, theme, USER_SETTINGS } from "src/utils";
+import { ProfileSummary } from "src/components/user/ProfileSummary";
 import { ChangePassword } from "src/pages/User/ChangePassword";
 import { MyVoucher } from "src/pages/User/MyVoucher";
 
@@ -182,7 +183,7 @@ export const Profile: FC = observer(() => {
                         </Grid>
                     </Grid>
                     {sProfile.user.role === UserRole.USER &&
-                        <div><UserReward reward={sProfile.user.reward} /><MyVoucher usedVoucher={sProfile.UsedVouchers}
+                        <div><ProfileSummary /><UserReward reward={sProfile.user.reward} /><MyVoucher usedVoucher={sProfile.UsedVouchers}
                                                                                     availVouchers={sProfile.AvailableVouchers}
                                                                                     expiredVouchers={sProfile.ExpiredVouchers} />
                         </div>}

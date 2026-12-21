@@ -1,4 +1,1 @@
-export const userNavigation = [
-    { label: "Credit wallet", href: "/credits" },
-    { label: "Vouchers", href: "/vouchers" },
-];
+export const userNavigation = [];

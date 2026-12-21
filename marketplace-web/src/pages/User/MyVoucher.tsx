@@ -64,10 +64,10 @@ export const MyVoucher: FC<{usedVoucher: {
                 </Tabs>
             </Box>
             <TabPanel value={value} index={0}>
-                <UsedVoucher vouchers={usedVoucher}/>
+                <AvailableVoucher vouchers={availVouchers}/>
             </TabPanel>
             <TabPanel value={value} index={1}>
-                <AvailableVoucher vouchers={availVouchers}/>
+                <UsedVoucher vouchers={usedVoucher}/>
             </TabPanel>
             <TabPanel value={value} index={2}>
                 <ExpiredVoucher vouchers={expiredVouchers}/>
