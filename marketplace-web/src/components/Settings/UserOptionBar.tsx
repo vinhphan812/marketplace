@@ -33,16 +33,6 @@ export const UserOptionBar: FC = observer(({}) => {
                 <ListItemText>List Ordrer</ListItemText>
             </Link>
         </MenuItem>
-        <MenuItem>
-            <Link to="/credits">
-                <ListItemText>Credit wallet</ListItemText>
-            </Link>
-        </MenuItem>
-        <MenuItem>
-            <Link to="/vouchers">
-                <ListItemText>Voucher</ListItemText>
-            </Link>
-        </MenuItem>
         <Divider/>
         <MenuItem>
             <Link
