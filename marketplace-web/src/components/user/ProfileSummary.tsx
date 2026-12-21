@@ -15,9 +15,9 @@ export function ProfileSummary() {
         return () => { active = false; };
     }, []);
     return <Card sx={{ mt: 2 }}><CardContent>
-        <Typography variant="h6" component="h2">Account summary</Typography>
-        <Typography component="h3" variant="subtitle1">Credit balance</Typography>
-        {credits !== undefined ? <Typography>{credits} credits</Typography> : error ? <Typography>Balance unavailable</Typography> : <CircularProgress size={20} aria-label="Loading credit balance" />}
-        <Alert severity="info" sx={{ mt: 2 }}>Voucher total unavailable: voucher data is not provided by a marketplace API.</Alert>
+        <Typography variant="h6" component="h2">Tóm tắt tài khoản</Typography>
+        <Typography component="h3" variant="subtitle1">Số dư tín dụng</Typography>
+        {credits !== undefined ? <Typography>{credits} tín dụng</Typography> : error ? <Typography>Không thể tải số dư</Typography> : <CircularProgress size={20} aria-label="Đang tải số dư tín dụng" />}
+        <Alert severity="info" sx={{ mt: 2 }}>Không thể hiển thị tổng số voucher: API marketplace hiện chưa cung cấp dữ liệu voucher.</Alert>
     </CardContent></Card>;
 }
