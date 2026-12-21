@@ -34,7 +34,12 @@ export const UserOptionBar: FC = observer(({}) => {
             </Link>
         </MenuItem>
         <MenuItem>
-            <Link to="/detail/voucher" color="black">
+            <Link to="/credits">
+                <ListItemText>Credit wallet</ListItemText>
+            </Link>
+        </MenuItem>
+        <MenuItem>
+            <Link to="/vouchers">
                 <ListItemText>Voucher</ListItemText>
             </Link>
         </MenuItem>

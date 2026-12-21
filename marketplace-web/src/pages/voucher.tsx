@@ -1,33 +1,16 @@
-import { FC, useEffect, useState } from "react";
+import React from "react";
+import { Alert, Box, Typography } from "@mui/material";
 import { BasicLayout } from "src/layouts/common";
-import { useStore } from "src/stores";
-import { observer } from "mobx-react-lite";
-import { Oops } from "src/components/Error/Oops";
-import { Typography } from "@mui/material";
-import { UserRole } from "src/models/types";
-import { useNavigate } from "react-router-dom";
-import { Loading } from "src/components/Loading";
-import { TRANSLATE_TERMS } from "src/utils";
 
-export const Voucher: FC = observer(() => {
-    const { role } = useStore();
-    const navigator = useNavigate();
-    const [done, setDone] = useState(false);
-
-    useEffect(() => {
-        if (role == UserRole.ADMIN) {
-            return;
-        }
-        window.history.pushState(null, "", "/");
-        setDone(true);
-    })
-
+export function Voucher() {
     return (
-        <>
-            {done ? <BasicLayout>
-                <Oops children={<Typography>{TRANSLATE_TERMS.OOPS_SOMETHING_WRONG}</Typography>} />
-            </BasicLayout> : <Loading />}
-        </>
-
+        <BasicLayout>
+            <Box sx={{ maxWidth: 800, mx: "auto", p: { xs: 2, sm: 4 } }}>
+                <Typography variant="h4" gutterBottom>Vouchers</Typography>
+                <Alert severity="info">
+                    Voucher management is not currently available. No voucher service is configured for this marketplace.
+                </Alert>
+            </Box>
+        </BasicLayout>
     );
-});
+}

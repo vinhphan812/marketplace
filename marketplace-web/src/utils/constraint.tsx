@@ -46,7 +46,10 @@ export const MENU_ADMIN = [
 	{ name: "vouchers", path: "/vouchers" },
 ];
 
+import { userNavigation } from "src/config/userNavigation";
+
 export const USER_SETTINGS: MenuItem[] = [
+	...userNavigation.map(({ label, href }) => ({ title: label, link: href })),
 	{
 		title: TRANSLATE_TERMS.EDIT_PROFILE,
 		link: "/profile/view",
@@ -96,6 +99,18 @@ export const DRAWER_ITEMS: MenuItemIcon[] = [
 	{
 		title: "Đã Lưu",
 		link: "/saved-post",
+		Icon: FavoriteRounded,
+		isDrawer: true,
+	},
+	{
+		title: "Ví tín dụng",
+		link: "/credits",
+		Icon: DnsRounded,
+		isDrawer: true,
+	},
+	{
+		title: "Voucher",
+		link: "/vouchers",
 		Icon: FavoriteRounded,
 		isDrawer: true,
 	},
