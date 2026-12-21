@@ -1,0 +1,32 @@
+services:
+  web:
+    build:
+      context: ./marketplace-web
+      dockerfile: Dockerfile
+    image: marketplace-web
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./marketplace-service
+      dockerfile: Dockerfile
+    image: marketplace-api
+    env_file:
+      - /mnt/data4tb/project/secrets/marketplace/marketplace-service.env
+    ports:
+      - "30001:3000"
+    volumes:
+      - ./marketplace-service/public/uploads:/app/public/uploads
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - marketplace_mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  marketplace_mongo_data:
+    name: marketplace_mongo_data
