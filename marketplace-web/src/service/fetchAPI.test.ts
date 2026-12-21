@@ -1,4 +1,14 @@
-import { getUploadHeaders, headers, setAuthorizationToken } from "./fetchAPI";
+import { getUploadHeaders, headers, setAuthorizationToken, resolveApiHost } from "./fetchAPI";
+
+describe("API host resolution", () => {
+    it("uses the browser hostname with the published API port by default", () => {
+        expect(resolveApiHost("https:", "marketplace.example", "")).toBe("https://marketplace.example:30001");
+    });
+
+    it("preserves the configured API URL when explicitly provided", () => {
+        expect(resolveApiHost("https:", "marketplace.example", "https://api.example:9443")).toBe("https://api.example:9443");
+    });
+});
 
 describe("upload request authentication", () => {
     afterEach(() => setAuthorizationToken(""));
