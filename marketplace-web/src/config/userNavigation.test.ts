@@ -1,8 +1,6 @@
-import { userNavigation } from "./userNavigation";
+import { USER_SETTINGS } from "src/utils/constraint";
 
-test("exposes wallet and safe voucher status in user navigation", () => {
-    expect(userNavigation).toEqual(expect.arrayContaining([
-        expect.objectContaining({ label: "Credit wallet", href: "/credits" }),
-        expect.objectContaining({ label: "Vouchers", href: "/vouchers" }),
-    ]));
+test("exposes one wallet and voucher link in rendered user settings config", () => {
+    expect(USER_SETTINGS.filter(({ link }) => link === "/credits")).toHaveLength(1);
+    expect(USER_SETTINGS.filter(({ link }) => link === "/vouchers")).toHaveLength(1);
 });
