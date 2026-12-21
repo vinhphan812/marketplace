@@ -7,8 +7,11 @@ export const headers: {[key: string]: string} = {
 };
 
 
-// blind port with localhost
-export const HOST: string = window.location.hostname == "localhost" ? (process.env?.REACT_APP_API || "") : "https://high3ar.club";
+export function resolveApiHost(protocol: string, hostname: string, configuredApi: string): string {
+    return configuredApi || `${protocol}//${hostname}:30001`;
+}
+
+export const HOST: string = resolveApiHost(window.location.protocol, window.location.hostname, process.env?.REACT_APP_API || "");
 
 
 export function setAuthorizationToken(token: string) {
