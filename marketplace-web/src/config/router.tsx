@@ -65,6 +65,7 @@ const routers: RouteModel[] = [
     { path: "/vouchers", component: <Voucher />, isPrivate: true, name: "Vouchers" },
     { path: "/credits", component: <CreditWallet />, name: "Credit wallet", isPrivate: true },
     { path: "/orders", component: <Order />, isPrivate: true, name: "Danh sách đơn hàng" },
+    { path: "/orders/history", component: <Order />, isPrivate: true, name: "Lịch sử đơn hàng" },
     { path: "/partnership", component: <Register />, name: "" },
     { path: "/profile/:mode", component: <Profile />, isPrivate: true, name: ":mode thông tin người dùng" },
     { path: "/new-post", component: <PostEditor />, name: "Tạo tin mới", isPrivate: true },
