@@ -9,12 +9,12 @@ const wallet = ListingCreditService.wallet as jest.Mock;
 test("shows wallet balance and truthfully reports unavailable voucher total", async () => {
     wallet.mockResolvedValue([null, { credits: 23, history: [] }]);
     render(<ProfileSummary />);
-    expect(await screen.findByText("23 tín dụng")).toBeTruthy();
-    expect(screen.getByText(/tổng voucher hiện không khả dụng/i)).toBeTruthy();
+    expect(await screen.findByText(/23 tín dụng/)).toBeTruthy();
+    expect(screen.getByText(/Không thể hiển thị tổng số voucher/i)).toBeTruthy();
 });
 
 test("shows an unavailable balance when wallet request fails", async () => {
     wallet.mockResolvedValue([new Error("offline"), undefined]);
     render(<ProfileSummary />);
-    await waitFor(() => expect(screen.getByText(/số dư không khả dụng/i)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/không thể tải số dư/i)).toBeTruthy());
 });
