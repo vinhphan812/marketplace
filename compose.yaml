@@ -1,0 +1,37 @@
+services:
+  web:
+    build:
+      context: ./marketplace-web
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_API: ${REACT_APP_API:-http://localhost:30001}
+    image: marketplace-web
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./marketplace-service
+      dockerfile: Dockerfile
+    image: marketplace-api
+    env_file:
+      - path: ${MARKETPLACE_SERVICE_ENV_FILE:-./secrets/marketplace/marketplace-service.env}
+        required: false
+      - path: ${MARKETPLACE_WEB_ENV_FILE:-./secrets/marketplace/marketplace-web.env}
+        required: false
+    ports:
+      - "30001:3000"
+    volumes:
+      - ./marketplace-service/public/uploads:/app/public/uploads
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - marketplace_mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  marketplace_mongo_data:
+    name: marketplace_mongo_data
