@@ -61,10 +61,14 @@ export const UserDrawer = () => {
 
     return (
         <Fragment key="left">
-            <MenuIcon
+            <button
+                type="button"
+                aria-label="Open navigation menu"
                 onClick={toggleDrawer("left", true)}
-                sx={{ cursor: "pointer", display: { xs: "block", lg: "none" } }}
-            ></MenuIcon>
+                style={{ border: 0, padding: 0, background: "transparent", cursor: "pointer" }}
+            >
+                <MenuIcon sx={{ display: { xs: "block", lg: "none" } }} />
+            </button>
 
             <Drawer
                 open={state["left"]}
