@@ -15,3 +15,8 @@ test("voucher validation rejects unsafe quotas and values", () => {
 test("percentage bounds apply when only the discount value changes", () => {
   assert.throws(() => validate({ discountValue: 101 }, false, "PERCENTAGE"), /VOUCHER_DISCOUNT_VALUE_INVALID/);
 });
+test("voucher create and update reject server-managed and unknown fields", () => {
+  assert.throws(() => validate({ code: "SAVE", title: "Save", discountType: "FIXED", discountValue: 10, startsAt: "2026-01-01", endsAt: "2026-02-01", claimedCount: 9 }, true), /VOUCHER_FIELD_INVALID/);
+  assert.throws(() => validate({ active: false }), /VOUCHER_FIELD_INVALID/);
+  assert.throws(() => validate({ surprise: true }), /VOUCHER_FIELD_INVALID/);
+});
