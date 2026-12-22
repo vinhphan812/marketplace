@@ -51,6 +51,12 @@ const routersAdmin: RouteModel[] = [
         name: "Listing credit settings"
     },
     {
+        path: "/vouchers",
+        component: <Voucher />,
+        role: UserRole.ADMIN,
+        name: "Quản lý voucher"
+    },
+    {
         path: "/post-manager",
         component: <PostManager />,
         role: UserRole.SENSOR,
