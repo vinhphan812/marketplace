@@ -40,7 +40,7 @@ const classes = {
 
 const styles: { [name: string]: CSSProperties } = {
 	notificationLink: { width: "100%", textAlign: "center" },
-	gridRoot: { display: "flex", flexGrow: 1 },
+	gridRoot: { display: "flex", flexGrow: 1, minWidth: 0, flexShrink: 1 },
 };
 
 const Root = styled("div")({
@@ -116,6 +116,7 @@ export const UserNavbar: FC = observer(() => {
 						<UserDrawer />
 						<Grid
 							container
+							className="UNB-SearchLayout"
 							style={styles.gridRoot}
 							alignItems={"center"}
 							justifyContent={"space-around"}
@@ -258,13 +259,13 @@ export const UserNavbar: FC = observer(() => {
 							</Box>
 						) : (
 							<>
-								<Link to="/Login" onClick={LoginHandle}>
+								<Link className="UNB-AuthAction" style={{ whiteSpace: "nowrap", flexShrink: 0 }} to="/Login" onClick={LoginHandle}>
 									<Button>
 										{TRANSLATE_TERMS.LOGIN_TEXT}
 									</Button>
 								</Link>
 								<Typography sx={{ m: 1 }}>/</Typography>
-								<Link to="/signup">
+								<Link className="UNB-AuthAction" style={{ whiteSpace: "nowrap", flexShrink: 0 }} to="/signup">
 									<Button>
 										{TRANSLATE_TERMS.SIGNUP_TEXT}
 									</Button>
