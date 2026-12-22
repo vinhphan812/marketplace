@@ -7,6 +7,9 @@ test("voucher validation normalizes codes and requires a valid date range", () =
   assert.throws(() => validate({ code: "SAVE", title: "Save", discountType: "PERCENTAGE", discountValue: 101, startsAt: "2026-02-01", endsAt: "2026-01-01" }, true), /VOUCHER_DISCOUNT_VALUE_INVALID/);
   assert.throws(() => validate({ code: "SAVE", title: "Save", discountType: "FIXED", discountValue: 100, startsAt: "2026-02-01", endsAt: "2026-01-01" }, true), /VOUCHER_DATES_INVALID/);
 });
+test("voucher validation rejects unsupported per-user quotas above one", () => {
+  assert.throws(() => validate({ perUserQuota: 2 }), /VOUCHER_PER_USER_QUOTA_UNSUPPORTED/);
+});
 test("voucher validation rejects unsafe quotas and values", () => {
   assert.throws(() => validate({ perUserQuota: 0 }), /VOUCHER_LIMIT_INVALID/);
   assert.throws(() => validate({ globalQuota: 1.5 }), /VOUCHER_LIMIT_INVALID/);

@@ -14,6 +14,7 @@ function validate(input, creating = false, existingType = "FIXED") {
   for (const field of ["minimumOrder", "maximumDiscount", "globalQuota", "perUserQuota"]) {
     if (input[field] !== undefined && input[field] !== null && (!Number.isSafeInteger(input[field]) || input[field] < (field === "perUserQuota" || field === "globalQuota" ? 1 : 0))) throw new Error("VOUCHER_LIMIT_INVALID");
   }
+  if (input.perUserQuota > 1) throw new Error("VOUCHER_PER_USER_QUOTA_UNSUPPORTED");
   const startsAt = input.startsAt === undefined ? null : new Date(input.startsAt);
   const endsAt = input.endsAt === undefined ? null : new Date(input.endsAt);
   if ((startsAt && Number.isNaN(+startsAt)) || (endsAt && Number.isNaN(+endsAt))) throw new Error("VOUCHER_DATES_INVALID");
