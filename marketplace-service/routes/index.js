@@ -22,6 +22,7 @@ const storagesRoute = require("./storage.route");
 const postRoute = require("./post.route");
 
 const notificationRoute = require("./notification.route");
+const voucherRoute = require("./voucher.route");
 const { createRoute } = require("../core");
 const { CATEGORY } = require("../models");
 const { decentralization } = require("../middlewares/decentralization.middleware");
@@ -39,6 +40,7 @@ router.use("/posts", postRoute);
 router.use("/users", userRoute);
 router.use("/storages", storagesRoute);
 router.use("/notification", notificationRoute);
+router.use(voucherRoute);
 router.use(creditsSelfRoute);
 
 createRoute(CATEGORY, {

@@ -7,6 +7,8 @@ const CATEGORY = require("./category.model");
 const FAVORITE = require("./favorite.model");
 const { select } = require("./select");
 const { LISTING_PRICING, CREDIT_LEDGER } = require("./listing-credit.model");
+const VOUCHER = require("./voucher.model");
+const VOUCHER_CLAIM = require("./voucher-claim.model");
 
 module.exports = {
 	USER,
@@ -18,5 +20,7 @@ module.exports = {
 	FAVORITE,
 	LISTING_PRICING,
 	CREDIT_LEDGER,
+	VOUCHER,
+	VOUCHER_CLAIM,
 	select
 };

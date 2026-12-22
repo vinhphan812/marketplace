@@ -1,16 +1,30 @@
-import React from "react";
-import { Alert, Box, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Alert, Box, Button, Card, CardContent, CircularProgress, Grid, Tab, Tabs, TextField, Typography } from "@mui/material";
 import { BasicLayout } from "src/layouts/common";
+import { VoucherAPI, VoucherClaim, VoucherRecord } from "src/service/vouchers";
+import { UserRole } from "src/models";
+import { useStore } from "src/stores";
 
+const empty = { code: "", title: "", description: "", discountType: "FIXED" as "FIXED" | "PERCENTAGE", discountValue: "", minimumOrder: "0", maximumDiscount: "", startsAt: "", endsAt: "", globalQuota: "", perUserQuota: "1" };
+function displayDate(value: string) { return new Date(value).toLocaleDateString("vi-VN"); }
 export function Voucher() {
-    return (
-        <BasicLayout>
-            <Box sx={{ maxWidth: 800, mx: "auto", p: { xs: 2, sm: 4 } }}>
-                <Typography variant="h4" gutterBottom>Vouchers</Typography>
-                <Alert severity="info">
-                    Voucher management is not currently available. No voucher service is configured for this marketplace.
-                </Alert>
-            </Box>
-        </BasicLayout>
-    );
+    const { role } = useStore(); const admin = role === UserRole.ADMIN;
+    const [items, setItems] = useState<VoucherRecord[]>([]); const [claims, setClaims] = useState<VoucherClaim[]>([]); const [tab, setTab] = useState(0); const [form, setForm] = useState(empty); const [editing, setEditing] = useState<string | null>(null); const [error, setError] = useState(""); const [loading, setLoading] = useState(true);
+    const refresh = async () => { setLoading(true); if (admin) { const [err, data] = await VoucherAPI.adminList(); if (err) setError(err.message || "Không thể tải voucher."); else setItems(data || []); } else { const [err, data] = await VoucherAPI.list(); if (err) setError(err.message || "Không thể tải voucher."); else { setItems(data?.available || []); setClaims(data?.claimed || []); } } setLoading(false); };
+    useEffect(() => { void refresh(); }, [admin]);
+    const patch = (key: keyof typeof empty, value: string) => setForm((current) => ({ ...current, [key]: value }));
+    const submit = async (event: React.FormEvent) => { event.preventDefault(); setError(""); const payload: Partial<VoucherRecord> = { ...form, discountValue: Number(form.discountValue), minimumOrder: Number(form.minimumOrder), maximumDiscount: form.maximumDiscount ? Number(form.maximumDiscount) : null, globalQuota: form.globalQuota ? Number(form.globalQuota) : null, perUserQuota: Number(form.perUserQuota) }; const [err] = editing ? await VoucherAPI.update(editing, payload) : await VoucherAPI.create(payload); if (err) { setError(err.message || "Không thể lưu voucher."); return; } setEditing(null); setForm(empty); await refresh(); };
+    const edit = (item: VoucherRecord) => { setEditing(item._id); setForm({ code: item.code, title: item.title, description: item.description, discountType: item.discountType, discountValue: String(item.discountValue), minimumOrder: String(item.minimumOrder), maximumDiscount: item.maximumDiscount == null ? "" : String(item.maximumDiscount), startsAt: item.startsAt.slice(0, 16), endsAt: item.endsAt.slice(0, 16), globalQuota: item.globalQuota == null ? "" : String(item.globalQuota), perUserQuota: String(item.perUserQuota) }); };
+    const claim = async (item: VoucherRecord) => { const [err] = await VoucherAPI.claim(item._id); if (err) setError(err.message || "Không thể nhận voucher."); else await refresh(); };
+    const deactivate = async (item: VoucherRecord) => { const [err] = await VoucherAPI.deactivate(item._id); if (err) setError(err.message || "Không thể tắt voucher."); else await refresh(); };
+    const card = (item: VoucherRecord, userClaimed = false) => <Card><CardContent><Typography variant="h6">{item.title}</Typography><Typography>Mã: <strong>{item.code}</strong></Typography><Typography>{item.discountType === "FIXED" ? `${item.discountValue.toLocaleString("vi-VN")} ₫` : `${item.discountValue}%`}{item.maximumDiscount ? ` (tối đa ${item.maximumDiscount.toLocaleString("vi-VN")} ₫)` : ""}</Typography><Typography variant="body2">Đơn tối thiểu: {item.minimumOrder.toLocaleString("vi-VN")} ₫</Typography><Typography variant="body2">Hạn: {displayDate(item.endsAt)}</Typography><Typography variant="body2">Lượt nhận: {item.claimedCount}{item.globalQuota ? `/${item.globalQuota}` : " (không giới hạn)"}</Typography>{item.description && <Typography sx={{ mt: 1 }}>{item.description}</Typography>}{admin ? <><Typography variant="body2">Trạng thái: {item.active ? "Đang hoạt động" : "Đã tắt"}</Typography>{item.claimedCount === 0 && item.active && <Button onClick={() => edit(item)}>Sửa</Button>}{item.active && <Button color="error" onClick={() => deactivate(item)}>Tắt voucher</Button>}</> : <Button disabled={userClaimed || !item.active} onClick={() => claim(item)}>{userClaimed ? "Đã nhận" : "Nhận voucher"}</Button>}</CardContent></Card>;
+    return <BasicLayout><Box sx={{ maxWidth: 1050, mx: "auto", p: { xs: 2, sm: 4 } }}>
+        <Typography variant="h4" gutterBottom>{admin ? "Quản lý voucher" : "Voucher"}</Typography>{error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+        {!admin && <Tabs value={tab} onChange={(_, value) => setTab(value)} sx={{ mb: 2 }}><Tab label={`Có thể nhận (${items.length})`} /><Tab label={`Đã nhận (${claims.length})`} /></Tabs>}
+        {admin && <Card sx={{ mb: 3 }}><CardContent><Typography variant="h6" gutterBottom>{editing ? "Chỉnh sửa voucher" : "Tạo voucher"}</Typography><Box component="form" onSubmit={submit}><Grid container spacing={2}>
+            {([["code", "Mã voucher"], ["title", "Tiêu đề"], ["description", "Mô tả"], ["discountValue", "Mức giảm"], ["minimumOrder", "Đơn tối thiểu"], ["maximumDiscount", "Giảm tối đa (₫)"], ["startsAt", "Bắt đầu"], ["endsAt", "Kết thúc"], ["globalQuota", "Tổng lượt nhận"], ["perUserQuota", "Lượt/người"]] as [keyof typeof empty, string][]).map(([key, label]) => <Grid item xs={12} sm={6} key={key}><TextField fullWidth label={label} value={form[key]} type={key.includes("At") ? "datetime-local" : "text"} InputLabelProps={key.includes("At") ? { shrink: true } : undefined} onChange={(e) => patch(key, e.target.value)} required={["code", "title", "discountValue", "startsAt", "endsAt"].includes(key)} /></Grid>)}
+            <Grid item xs={12} sm={6}><TextField select fullWidth label="Loại giảm giá" value={form.discountType} onChange={(e) => patch("discountType", e.target.value as "FIXED" | "PERCENTAGE")} SelectProps={{ native: true }}><option value="FIXED">Số tiền cố định (₫)</option><option value="PERCENTAGE">Phần trăm (%)</option></TextField></Grid><Grid item xs={12}><Button type="submit" variant="contained">{editing ? "Lưu" : "Tạo voucher"}</Button>{editing && <Button onClick={() => { setEditing(null); setForm(empty); }}>Hủy</Button>}</Grid>
+        </Grid></Box></CardContent></Card>}
+        {loading ? <CircularProgress /> : admin ? (items.length === 0 ? <Alert severity="info">Hiện chưa có voucher.</Alert> : <Grid container spacing={2}>{items.map((item) => <Grid item xs={12} sm={6} md={4} key={item._id}>{card(item)}</Grid>)}</Grid>) : tab === 0 ? (items.length === 0 ? <Alert severity="info">Hiện chưa có voucher khả dụng.</Alert> : <Grid container spacing={2}>{items.map((item) => <Grid item xs={12} sm={6} md={4} key={item._id}>{card(item, item.claimed)}</Grid>)}</Grid>) : (claims.length === 0 ? <Alert severity="info">Bạn chưa nhận voucher nào.</Alert> : <Grid container spacing={2}>{claims.map((claimItem) => <Grid item xs={12} sm={6} md={4} key={claimItem._id}>{card(claimItem.voucher, true)}</Grid>)}</Grid>)}
+    </Box></BasicLayout>;
 }
